@@ -7,7 +7,7 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--page:#d6d6d6;--fg:#222;--mut:#4d4d4d;--line:#bdbdbd;--btn:#fff;--ask:#e2e2e2;--shadow:rgba(0,0,0,.36);--seg:rgba(0,0,0,.07);color-scheme:light}
 :root[data-scr="game"]{--page:#fff;--mut:#666;--line:#ddd}
-:root[data-scr="game"][data-theme="dark"]{--page:#0b0b0b;--fg:#ececec;--mut:#9a9a9a;--line:#3a3a3a;--btn:#1a1a1a;--ask:#333;--shadow:rgba(255,255,255,.5);color-scheme:dark}
+:root[data-scr="game"][data-theme="dark"]{--page:#0b0b0b;--fg:#ececec;--mut:#9a9a9a;--line:#3a3a3a;--btn:#1a1a1a;--ask:#333;--shadow:rgba(255,255,255,.5);--seg:rgba(255,255,255,.1);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--page);transition:background-color .67s ease}
 *,*::before,*::after{box-sizing:inherit}
 *{-webkit-tap-highlight-color:transparent}
@@ -147,7 +147,16 @@ input:focus{border-color:var(--fg)}
 .row button.ask{background:var(--ask)}
 .row button.sm.ask{font-size:min(14px,3.4vw);padding:10px 2px}
 .onl #again,.onl #undo{display:none}
-.onl #menu{flex:1}
+.onl #menu2,.onl #chat{flex:1}
+#chat{display:none;position:relative}
+.onl #chat{display:block}
+#chat.ua::after{content:"";position:absolute;top:7px;right:10px;width:8px;height:8px;border-radius:50%;background:#e06666}
+#cp{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:min(60vh,420px);background:var(--page);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.22);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;z-index:50}
+#cp .ch{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:6px}
+#cl{flex:1;overflow-y:auto;padding:2px 0 8px}
+.cm{max-width:80%;width:fit-content;margin:6px 0;padding:7px 11px;border-radius:12px;background:var(--seg);font-size:14px;line-height:1.45;word-break:break-word;-webkit-user-select:text;user-select:text}
+.cm small{display:block;font-size:11px;opacity:.6;margin-bottom:1px}
+.cm.me{margin-left:auto;background:var(--fg);color:var(--page)}
 .cnt{position:relative;font-size:13px;color:var(--mut);text-align:right;line-height:1.5;margin-top:10px}
 .lv{position:absolute;right:0;top:100%;font-size:11px;line-height:1.2;white-space:nowrap;opacity:.85}
 #stxt{position:relative;top:1px}
@@ -178,7 +187,7 @@ input:focus{border-color:var(--fg)}
   <div class="grp"><label>모드</label>
     <div class="seg fill" data-k="mode"><button data-v="2p">2인 대결</button><button data-v="cpu">AI 대결</button></div></div>
   <div class="det">
-    <div class="hd"><h2>모드 상세정보</h2><div class="seg" data-k="det"><button data-v="off">접기</button><button data-v="on">펼치기</button></div></div>
+    <div class="hd"><h2>규칙 설정</h2><div class="seg" data-k="det"><button data-v="off">접기</button><button data-v="on">펼치기</button></div></div>
     <div id="detBody" hidden>
       <div class="card">
         <div class="rw"><label id="meLabel">내 말 색</label>
@@ -212,7 +221,6 @@ input:focus{border-color:var(--fg)}
       <div class="rw"><label>수 평가</label>
         <div class="seg" data-k="eval"><button data-v="on">켜기</button><button data-v="off">끄기</button></div></div>
     </div>
-    <div class="hint" style="font-size:12px;margin:-8px 0 14px">판 크기·말 색·선공은 방을 만드는 쪽 설정이 적용돼요. 수 평가는 각자 따로 적용돼요.</div>
     <button class="primary" id="mk">방 만들기</button>
     <div class="grp" style="margin-top:24px"><label>방 코드로 입장</label>
       <div class="nrow"><input id="jc" inputmode="numeric" maxlength="4" placeholder="4자리 코드"><button id="jn">방 입장</button></div></div>
@@ -275,6 +283,12 @@ input:focus{border-color:var(--fg)}
     <button id="again">다시 시작</button>
     <button id="undo" class="sm">이전</button>
     <button id="menu2" class="sm">설정</button>
+    <button id="chat" class="sm">채팅</button>
+  </div>
+  <div id="cp" hidden>
+    <div class="ch"><span>채팅</span><button class="more" id="cx">닫기</button></div>
+    <div id="cl"></div>
+    <div class="nrow"><input id="ci" maxlength="100" placeholder="메시지"><button id="cs">보내기</button></div>
   </div>
 </div>
 
@@ -442,7 +456,7 @@ const ser=m=>({from:m.from,steps:m.steps.map(s=>({to:s.to,cap:s.cap||null}))});
 const norm=m=>({from:m.from,steps:m.steps.map(s=>({to:s.to,cap:s.cap||null}))});
 function put(i,m,t){db('rooms/'+ON.code+'/mv/'+i,'PUT',ser(m)).catch(()=>{if((t||0)<6)setTimeout(()=>ON&&put(i,m,(t||0)+1),800)})}
 function leaveOnline(){
-  if(!ON)return;const o=ON;ON=null;clearInterval(o.tm);if(o.es)o.es.close();
+  if(!ON)return;const o=ON;ON=null;clearInterval(o.tm);if(o.es)o.es.close();chatReset();
   if(!DB_URL)return;const p='rooms/'+o.code;
   (o.wait||over?db(p,'DELETE'):db(p,'PATCH',{st:'left'})).catch(()=>{});
 }
@@ -454,7 +468,7 @@ $('mk').onclick=async()=>{
   try{
     let code;
     for(let i=0;i<6;i++){code=String(1000+Math.floor(Math.random()*9000));if(!await db('rooms/'+code))break}
-    await db('rooms/'+code,'PUT',{size:S.size,hc:S.me,first:S.firstO,host:P.name,guest:'',st:'wait',ts:Date.now()});
+    await db('rooms/'+code,'PUT',{size:S.size,hc:S.me,first:S.firstO,ev:S.eval,host:P.name,guest:'',st:'wait',ts:Date.now()});
     ON={code,host:true,wait:true,n:0,busy:false,tm:setInterval(poll,1500)};listen(ON);
     $('ocode').textContent=code;$('olobby').hidden=true;$('owait').hidden=false;
   }catch(e){msg('연결에 실패했어요. DB 설정을 확인해 주세요')}
@@ -469,7 +483,7 @@ $('jn').onclick=async()=>{
     if(r.st!=='wait')return msg('이미 시작된 방이에요');
     await db('rooms/'+code,'PATCH',{guest:P.name,st:'play'});
     ON={code,host:false,wait:false,n:0,busy:false,tm:setInterval(poll,1500)};OPPN=r.host||'상대';listen(ON);
-    toGame({size:r.size,me:opp(r.hc),first:r.first||'w'});
+    toGame({size:r.size,me:opp(r.hc),first:r.first||'w',ev:r.ev});
   }catch(e){msg('입장에 실패했어요')}
 };
 const nm=c=>MD==='online'?(c===ME?P.name:OPPN):NM[c];
@@ -491,6 +505,36 @@ function listen(o){
     es.addEventListener('patch',e=>{try{const d=JSON.parse(e.data);for(const k in d.data)set((d.path==='/'?'':d.path)+'/'+k,d.data[k]);handle(o,o.room)}catch(x){}});
   }catch(e){}
 }
+/* ---------- 채팅 ---------- */
+function chatReset(){
+  $('cl').innerHTML='';$('cp').hidden=true;$('chat').classList.remove('ua');
+  if(ON)ON.cs=new Set();
+}
+function chatUpd(o,c){
+  o.cs=o.cs||new Set();
+  const box=$('cl');let add=false;
+  for(const k of Object.keys(c).sort()){
+    if(o.cs.has(k))continue;o.cs.add(k);
+    const m=c[k];if(!m||typeof m.t!=='string')continue;
+    const mine=m.s===ME,d=document.createElement('div');
+    d.className='cm'+(mine?' me':'');
+    if(!mine){const sm=document.createElement('small');sm.textContent=m.n||'상대';d.appendChild(sm)}
+    d.appendChild(document.createTextNode(m.t));
+    box.appendChild(d);add=true;
+    if(!mine&&$('cp').hidden){$('chat').classList.add('ua');sfx('tick')}
+  }
+  if(add)box.scrollTop=box.scrollHeight;
+}
+function chatSend(){
+  const v=$('ci').value.trim();
+  if(!v||!ON)return;
+  $('ci').value='';
+  db('rooms/'+ON.code+'/chat','POST',{n:P.name,s:ME,t:v.slice(0,100)}).catch(()=>{});
+}
+$('chat').onclick=()=>{$('cp').hidden=false;$('chat').classList.remove('ua');const b=$('cl');b.scrollTop=b.scrollHeight};
+$('cx').onclick=()=>{$('cp').hidden=true};
+$('cs').onclick=chatSend;
+$('ci').onkeydown=e=>{if(e.key==='Enter')chatSend()};
 function sync(){const o=ON;if(o&&o.room)handle(o,o.room)}
 /* 안전망: 실시간 연결이 끊겨도 1.5초마다 확인해요 */
 async function poll(){
@@ -500,9 +544,10 @@ async function poll(){
 function handle(o,r){
     if(ON!==o)return;
     if(r)OPPN=(o.host?r.guest:r.host)||OPPN;
-    if(o.wait){if(r&&r.st==='play'){o.wait=false;toGame({size:r.size,me:r.hc,first:r.first||'w'})}return}
+    if(r&&r.chat)chatUpd(o,r.chat);
+    if(o.wait){if(r&&r.st==='play'){o.wait=false;toGame({size:r.size,me:r.hc,first:r.first||'w',ev:r.ev})}return}
     if(cur!=='game'||over||!board)return;
-    if(!r||r.st==='left'){over=true;winner=ME;NOTE='상대가 나갔어요';render();return}
+    if(!r||r.st==='left'){over=true;winner=ME;NOTE='상대가 나가 이겼습니다';render();return}
     const mv=Object.values(r.mv||{});
     if(mv.length>o.n&&!busy&&!anim&&!isHuman()){
       const m=norm(mv[o.n++]),p0=board[m.from[0]][m.from[1]];
@@ -828,9 +873,10 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const snap=()=>({board:clone(board),turn,noProg,last:clone(last||[]),gr:grade});
 
 function startGame(enter,o){
-  if(o){MD='online';ME=o.me;N=+o.size;EV=S.eval==='on';FIRST=o.first||'w'}
+  if(o){MD='online';ME=o.me;N=+o.size;EV=o.ev==='on';FIRST=o.first||'w'}
   else if(enter||MD!=='online'){MD=S.mode;ME=S.me;N=+S.size;EV=S.eval==='on'}
   $('game').classList.toggle('onl',MD==='online');
+  chatReset();
   $('chip').dataset.c='';
   $('board').style.setProperty('--n',N);
   gen++;hist=[];promoKey=null;grade=null;fadeAt=null;dbg='';NOTE='';counted=false;board=newBoard();over=false;sel=null;cands=[];busy=false;anim=false;last=[];noProg=0;winner=null;
@@ -976,7 +1022,7 @@ function render(o={}){
     if(had){const rp=document.createElement('span');rp.className='rp '+cc;chip.appendChild(rp);setTimeout(()=>rp.remove(),1000)}
   }
   if(!cc)chip.dataset.c='';
-  $('stxt').textContent=over?(winner?`${nm(winner)} 승리!`+(NOTE?` · ${NOTE}`:''):'무승부'):`${nm(turn)} 차례`+(!isHuman()&&MD==='cpu'?' (AI)':'');
+  $('stxt').textContent=over?(winner?(NOTE||`승리: ${nm(winner)}`):'무승부'):`${nm(turn)} 차례`+(!isHuman()&&MD==='cpu'?' (AI)':'');
   const lv={2:'쉬움',4:'보통',6:'어려움',8:'극악'}[S.level];
   $('count').innerHTML=`흑 ${cnt.b} · 백 ${cnt.w}`+(MD==='cpu'?`<span class="lv">${lv}</span>`:'');
   $('undo').disabled=busy||anim||(!over&&!isHuman())||!canUndo();
