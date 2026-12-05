@@ -67,8 +67,13 @@ input:focus{border-color:var(--fg)}
 .rules b{color:var(--fg)}
 /* 타이틀 */
 #title{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
-.tt{font-size:44px;font-weight:200;letter-spacing:.32em;margin:0 -.32em 0 0;text-align:center;animation:tin .8s ease both}
-.tap{margin-top:30px;font-size:13px;letter-spacing:.12em;color:var(--mut);opacity:0;animation:tap 2s ease-in-out .4s infinite}
+.tt{font-size:44px;font-weight:200;letter-spacing:.32em;margin:0 -.32em 0 0;text-align:center}
+.tt span{display:inline-block;opacity:0;animation:tin .7s ease both}
+.tap{margin-top:12px;padding-left:.3em;font-size:11px;font-weight:200;letter-spacing:.3em;color:var(--mut);opacity:0;animation:tap 2.4s ease-in-out 1.4s infinite}
+.dots i{display:inline-block;font-style:normal;animation:wave 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}
+.dots i:nth-child(3){animation-delay:.3s}
+@keyframes wave{0%,60%,100%{transform:translateY(0)}25%{transform:translateY(-6px)}45%{transform:translateY(2px)}}
 @keyframes tin{from{opacity:0}to{opacity:1}}
 @keyframes tap{0%,100%{opacity:0}50%{opacity:.85}}
 /* 메뉴 */
@@ -79,7 +84,7 @@ input:focus{border-color:var(--fg)}
 .mbtn:active{opacity:.45;transform:none}
 .mbtn:nth-of-type(2){animation-delay:.07s}.mbtn:nth-of-type(3){animation-delay:.14s}.mbtn:nth-of-type(4){animation-delay:.21s}
 .msg{font-size:13px;color:#c0504d;margin-top:12px;min-height:18px}
-.ocode{font-size:44px;font-weight:200;letter-spacing:.2em;margin:6px 0}
+.ocode{font-size:44px;font-weight:200;letter-spacing:.2em;padding-left:.2em;margin:6px 0;text-align:center;font-variant-numeric:tabular-nums}
 .hint{color:var(--mut);font-size:14px}
 /* 게임 */
 .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:18px;font-weight:700}
@@ -126,7 +131,7 @@ input:focus{border-color:var(--fg)}
 .enter>.bar,.enter>.row{animation:settle .75s cubic-bezier(.2,.7,.2,1) both}
 .enter>.row{animation-delay:.2s}
 .enter>#board{animation:float 1.5s both;animation-delay:.1s}
-@media (prefers-reduced-motion:reduce){.enter>.bar,.enter>.row,.enter>#board,.tt{animation:none}}
+@media (prefers-reduced-motion:reduce){.enter>.bar,.enter>.row,.enter>#board{animation:none}.tt span{animation:none;opacity:1}}
 .pc.kflip{animation:kflip .3s ease-in-out both}
 @keyframes kflip{0%{transform:perspective(300px) rotateY(0)}50%{transform:perspective(300px) rotateY(90deg)}100%{transform:perspective(300px) rotateY(0)}}
 .pc.kflip svg{animation:kshow .3s both}
@@ -146,13 +151,14 @@ input:focus{border-color:var(--fg)}
 .cnt{position:relative;font-size:13px;color:var(--mut);text-align:right;line-height:1.5;margin-top:10px}
 .lv{position:absolute;right:0;top:100%;font-size:11px;line-height:1.2;white-space:nowrap;opacity:.85}
 #stxt{position:relative;top:1px}
+.bar #status{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <!-- 타이틀 -->
-<div class="scr" id="title"><h1 class="tt">Checker</h1><div class="tap">화면을 눌러 시작</div></div>
+<div class="scr" id="title"><h1 class="tt"><span style="animation-delay:.1s">C</span><span style="animation-delay:.3s">H</span><span style="animation-delay:.5s">E</span><span style="animation-delay:.7s">C</span><span style="animation-delay:.9s">K</span><span style="animation-delay:1.1s">E</span><span style="animation-delay:1.3s">R</span></h1><div class="tap">터치로 시작</div></div>
 
 <!-- 메뉴 -->
 <div class="scr" id="menu" hidden>
@@ -172,7 +178,7 @@ input:focus{border-color:var(--fg)}
   <div class="grp"><label>모드</label>
     <div class="seg fill" data-k="mode"><button data-v="2p">2인 대결</button><button data-v="cpu">AI 대결</button></div></div>
   <div class="det">
-    <div class="hd"><h2>모드 상세정보</h2><button class="more" id="detBtn">펼치기</button></div>
+    <div class="hd"><h2>모드 상세정보</h2><div class="seg" data-k="det"><button data-v="off">접기</button><button data-v="on">펼치기</button></div></div>
     <div id="detBody" hidden>
       <div class="card">
         <div class="rw"><label id="meLabel">내 말 색</label>
@@ -201,14 +207,19 @@ input:focus{border-color:var(--fg)}
         <div class="seg fill" data-k="size"><button data-v="8">8×8</button><button data-v="10">10×10</button></div></div>
       <div class="rw"><label>내 말 색</label>
         <div class="seg" data-k="me"><button data-v="w">백</button><button data-v="b">흑</button></div></div>
+      <div class="rw"><label>선공</label>
+        <div class="seg" data-k="firstO"><button data-v="w">백</button><button data-v="b">흑</button></div></div>
+      <div class="rw"><label>수 평가</label>
+        <div class="seg" data-k="eval"><button data-v="on">켜기</button><button data-v="off">끄기</button></div></div>
     </div>
+    <div class="hint" style="font-size:12px;margin:-8px 0 14px">판 크기·말 색·선공은 방을 만드는 쪽 설정이 적용돼요. 수 평가는 각자 따로 적용돼요.</div>
     <button class="primary" id="mk">방 만들기</button>
     <div class="grp" style="margin-top:24px"><label>방 코드로 입장</label>
       <div class="nrow"><input id="jc" inputmode="numeric" maxlength="4" placeholder="4자리 코드"><button id="jn">방 입장</button></div></div>
   </div>
   <div id="owait" hidden>
     <div class="card" style="text-align:center;padding:22px 14px">
-      <div class="hint">방 코드</div><div class="ocode" id="ocode"></div><div class="hint">상대를 기다리는 중…</div>
+      <div class="hint">방 코드</div><div class="ocode" id="ocode"></div><div class="hint">상대를 기다리는 중<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
     </div>
     <button class="primary" id="ocan">취소</button>
   </div>
@@ -275,7 +286,7 @@ window.onerror=function(m,s,l){var d=document.createElement('div');d.style.cssTe
 </script>
 <script>
 /* ★ 온라인전용 Firebase Realtime Database 주소를 여기에 넣으세요. 예) 'https://내프로젝트-default-rtdb.firebaseio.com' */
-const DB_URL='https://checkerbase-484d3-default-rtdb.asia-southeast1.firebasedatabase.app/';
+const DB_URL='https://checkerbase-484d3-default-rtdb.asia-southeast1.firebasedatabase.app';
 
 let N=8;
 const DUR=100,REST=100,TRAIL=10,CONFIRM_MS=1000,$=id=>document.getElementById(id),R=document.documentElement;
@@ -286,12 +297,12 @@ const X=s=>3*a*s*(1-s)*(1-s)+3*c*s*s*(1-s)+s*s*s,Y=s=>3*b*s*(1-s)*(1-s)+3*d*s*s*
 const solve=(f,v)=>{let lo=0,hi=1;for(let i=0;i<30;i++){const m=(lo+hi)/2;if(f(m)<v)lo=m;else hi=m}return(lo+hi)/2};
 return{progress:t=>Y(solve(X,t)),timeAt:p=>X(solve(Y,p))}})();
 
-const S={size:8,mode:'cpu',me:'w',firstCpu:'me',first2:'w',level:4,theme:'light',eval:'off',sound:'on'};
+const S={size:8,mode:'cpu',me:'w',firstCpu:'me',first2:'w',level:4,theme:'light',eval:'off',sound:'on',det:'off',firstO:'w'};
 const CROWN='<svg viewBox="0 0 24 24"><path d="M4 18.5h16v2.2H4zM3.2 7.2l4.6 4.4L12 4.8l4.2 6.8 4.6-4.4-1.9 10H5.1z" fill="currentColor"/><circle cx="3.2" cy="6.8" r="1.6" fill="currentColor"/><circle cx="12" cy="4.2" r="1.6" fill="currentColor"/><circle cx="20.8" cy="6.8" r="1.6" fill="currentColor"/></svg>';
 const BADGE='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e06666" fill-opacity=".9"/><rect x="10.5" y="4.5" width="3" height="10" rx="1.5" fill="#fff"/><circle cx="12" cy="18.5" r="1.8" fill="#fff"/></svg>';
 
 let board,turn,over,sel,cands,busy,anim=false,moves,last,flip,noProg,winner,gen=0,hist=[],sqs={},prevMust=new Set(),trans=false,extra=0,RICH=false,grade=null,fadeAt=null,promoKey=null;
-let cur='title',MD='cpu',ME='w',EV=false,NOTE='',counted=false,ON=null;
+let cur='title',MD='cpu',ME='w',EV=false,NOTE='',counted=false,ON=null,FIRST='w',OPPN='상대';
 let dbg='';
 
 /* ---------- 저장 (이름·통계·설정) ---------- */
@@ -381,9 +392,8 @@ function placeThumbs(){
   });
 }
 window.addEventListener('resize',placeThumbs);
-document.querySelectorAll('.seg button').forEach(b=>{b.onclick=()=>{const k=b.parentNode.dataset.k;S[k]=(k==='level'||k==='size')?+b.dataset.v:b.dataset.v;save();syncSetup()}});
+document.querySelectorAll('.seg button').forEach(b=>{b.onclick=()=>{const k=b.parentNode.dataset.k;S[k]=(k==='level'||k==='size')?+b.dataset.v:b.dataset.v;if(k==='det')$('detBody').hidden=S.det!=='on';save();syncSetup()}});
 $('undo').onclick=()=>undo();
-$('detBtn').onclick=()=>{const body=$('detBody'),o=body.hidden;body.hidden=!o;$('detBtn').textContent=o?'접기':'펼치기';placeThumbs()};
 $('moreBtn').onclick=()=>{const body=$('rulesBody'),o=body.hidden;body.hidden=!o;$('moreBtn').textContent=o?'닫기':'더보기'};
 let editing=false;
 function nameReset(){editing=false;$('nm').hidden=true;$('iN').hidden=false;$('iN').textContent=P.name;$('nb').textContent='변경'}
@@ -432,7 +442,7 @@ const ser=m=>({from:m.from,steps:m.steps.map(s=>({to:s.to,cap:s.cap||null}))});
 const norm=m=>({from:m.from,steps:m.steps.map(s=>({to:s.to,cap:s.cap||null}))});
 function put(i,m,t){db('rooms/'+ON.code+'/mv/'+i,'PUT',ser(m)).catch(()=>{if((t||0)<6)setTimeout(()=>ON&&put(i,m,(t||0)+1),800)})}
 function leaveOnline(){
-  if(!ON)return;const o=ON;ON=null;clearInterval(o.tm);
+  if(!ON)return;const o=ON;ON=null;clearInterval(o.tm);if(o.es)o.es.close();
   if(!DB_URL)return;const p='rooms/'+o.code;
   (o.wait||over?db(p,'DELETE'):db(p,'PATCH',{st:'left'})).catch(()=>{});
 }
@@ -444,8 +454,8 @@ $('mk').onclick=async()=>{
   try{
     let code;
     for(let i=0;i<6;i++){code=String(1000+Math.floor(Math.random()*9000));if(!await db('rooms/'+code))break}
-    await db('rooms/'+code,'PUT',{size:S.size,hc:S.me,host:P.name,guest:'',st:'wait',ts:Date.now()});
-    ON={code,host:true,wait:true,n:0,busy:false,tm:setInterval(poll,900)};
+    await db('rooms/'+code,'PUT',{size:S.size,hc:S.me,first:S.firstO,host:P.name,guest:'',st:'wait',ts:Date.now()});
+    ON={code,host:true,wait:true,n:0,busy:false,tm:setInterval(poll,1500)};listen(ON);
     $('ocode').textContent=code;$('olobby').hidden=true;$('owait').hidden=false;
   }catch(e){msg('연결에 실패했어요. DB 설정을 확인해 주세요')}
 };
@@ -458,25 +468,49 @@ $('jn').onclick=async()=>{
     if(!r)return msg('방을 찾을 수 없어요');
     if(r.st!=='wait')return msg('이미 시작된 방이에요');
     await db('rooms/'+code,'PATCH',{guest:P.name,st:'play'});
-    ON={code,host:false,wait:false,n:0,busy:false,tm:setInterval(poll,900)};
-    toGame({size:r.size,me:opp(r.hc)});
+    ON={code,host:false,wait:false,n:0,busy:false,tm:setInterval(poll,1500)};OPPN=r.host||'상대';listen(ON);
+    toGame({size:r.size,me:opp(r.hc),first:r.first||'w'});
   }catch(e){msg('입장에 실패했어요')}
 };
+const nm=c=>MD==='online'?(c===ME?P.name:OPPN):NM[c];
+/* 실시간 연결(SSE): DB가 바뀌면 바로 알려줘서 렉이 거의 없어요 */
+function listen(o){
+  try{
+    const es=new EventSource(DB_URL.replace(/\/$/,'')+'/rooms/'+o.code+'.json');
+    o.es=es;
+    const set=(path,val)=>{
+      const ks=path.split('/').filter(Boolean);
+      if(!ks.length){o.room=val;return}
+      if(!o.room||typeof o.room!=='object')o.room={};
+      let t=o.room;
+      for(let i=0;i<ks.length-1;i++){if(t[ks[i]]==null||typeof t[ks[i]]!=='object')t[ks[i]]={};t=t[ks[i]]}
+      const k=ks[ks.length-1];
+      if(val===null)delete t[k];else t[k]=val;
+    };
+    es.addEventListener('put',e=>{try{const d=JSON.parse(e.data);set(d.path,d.data);handle(o,o.room)}catch(x){}});
+    es.addEventListener('patch',e=>{try{const d=JSON.parse(e.data);for(const k in d.data)set((d.path==='/'?'':d.path)+'/'+k,d.data[k]);handle(o,o.room)}catch(x){}});
+  }catch(e){}
+}
+function sync(){const o=ON;if(o&&o.room)handle(o,o.room)}
+/* 안전망: 실시간 연결이 끊겨도 1.5초마다 확인해요 */
 async function poll(){
   const o=ON;if(!o||o.busy)return;o.busy=true;
-  try{
-    const r=await db('rooms/'+o.code);
+  try{const r=await db('rooms/'+o.code);if(ON!==o)return;o.room=r;handle(o,r)}catch(e){}finally{o.busy=false}
+}
+function handle(o,r){
     if(ON!==o)return;
-    if(o.wait){if(r&&r.st==='play'){o.wait=false;toGame({size:r.size,me:r.hc})}return}
+    if(r)OPPN=(o.host?r.guest:r.host)||OPPN;
+    if(o.wait){if(r&&r.st==='play'){o.wait=false;toGame({size:r.size,me:r.hc,first:r.first||'w'})}return}
     if(cur!=='game'||over||!board)return;
     if(!r||r.st==='left'){over=true;winner=ME;NOTE='상대가 나갔어요';render();return}
     const mv=Object.values(r.mv||{});
     if(mv.length>o.n&&!busy&&!anim&&!isHuman()){
       const m=norm(mv[o.n++]),p0=board[m.from[0]][m.from[1]];
       noProg=(!p0.k||m.steps.some(s=>s.cap))?0:noProg+1;
-      busy=true;runSteps(m,()=>{busy=false;finishMove(m,null)});
+      const pre=EV?clone(board):null;
+      if(grade)fadeAt=performance.now();
+      busy=true;runSteps(m,()=>{busy=false;finishMove(m,pre)});
     }
-  }catch(e){}finally{o.busy=false}
 }
 
 /* ---------- 규칙 ---------- */
@@ -794,14 +828,14 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const snap=()=>({board:clone(board),turn,noProg,last:clone(last||[]),gr:grade});
 
 function startGame(enter,o){
-  if(o){MD='online';ME=o.me;N=+o.size;EV=false}
+  if(o){MD='online';ME=o.me;N=+o.size;EV=S.eval==='on';FIRST=o.first||'w'}
   else if(enter||MD!=='online'){MD=S.mode;ME=S.me;N=+S.size;EV=S.eval==='on'}
   $('game').classList.toggle('onl',MD==='online');
   $('chip').dataset.c='';
   $('board').style.setProperty('--n',N);
   gen++;hist=[];promoKey=null;grade=null;fadeAt=null;dbg='';NOTE='';counted=false;board=newBoard();over=false;sel=null;cands=[];busy=false;anim=false;last=[];noProg=0;winner=null;
   flip=ME==='b';
-  turn=MD==='online'?'w':MD==='2p'?S.first2:(S.firstCpu==='me'?ME:opp(ME));
+  turn=MD==='online'?FIRST:MD==='2p'?S.first2:(S.firstCpu==='me'?ME:opp(ME));
   const gm=$('game');
   if(enter){gm.classList.add('enter');setTimeout(()=>gm.classList.remove('enter'),2000)}
   gm.hidden=false;
@@ -820,6 +854,7 @@ function startTurn(){
   if(!moves.length){over=true;winner=opp(turn);endStats();render();return}
   if(noProg>=50){over=true;winner=null;endStats();render();return}
   render();
+  if(MD==='online')setTimeout(sync,0);
   const d=500+extra;extra=0;
   if(MD==='cpu'&&!isHuman()){busy=true;const g=gen;setTimeout(()=>{if(g===gen)cpuMove()},d)}
 }
@@ -883,7 +918,7 @@ function render(o={}){
     const p=board[m.from[0]][m.from[1]],isPromo=!!p&&!p.k&&end[0]===kingRow(p.c);
     if(isPromo)promo.set(key,capture);
   });
-  if(!over&&isHuman()&&!busy&&!anim&&moves.length&&moves[0].steps[0].cap)moves.forEach(m=>must.add(m.from.join()));
+  if(!over&&(isHuman()||MD==='online')&&!busy&&!anim&&moves.length&&moves[0].steps[0].cap)moves.forEach(m=>must.add(m.from.join()));
   const lastSet=new Set((last||[]).filter(Boolean).map(x=>x.join()));
   let pu=false;
   const selKey=useSel?sel.join():'',gk=o.ghost?o.ghost.key:'',cnt={w:0,b:0};
@@ -941,7 +976,7 @@ function render(o={}){
     if(had){const rp=document.createElement('span');rp.className='rp '+cc;chip.appendChild(rp);setTimeout(()=>rp.remove(),1000)}
   }
   if(!cc)chip.dataset.c='';
-  $('stxt').textContent=over?(winner?`${NM[winner]} 승리!`+(NOTE?` · ${NOTE}`:''):'무승부'):`${NM[turn]} 차례`+(!isHuman()?(MD==='cpu'?' (AI)':MD==='online'?' (상대)':''):'');
+  $('stxt').textContent=over?(winner?`${nm(winner)} 승리!`+(NOTE?` · ${NOTE}`:''):'무승부'):`${nm(turn)} 차례`+(!isHuman()&&MD==='cpu'?' (AI)':'');
   const lv={2:'쉬움',4:'보통',6:'어려움',8:'극악'}[S.level];
   $('count').innerHTML=`흑 ${cnt.b} · 백 ${cnt.w}`+(MD==='cpu'?`<span class="lv">${lv}</span>`:'');
   $('undo').disabled=busy||anim||(!over&&!isHuman())||!canUndo();
