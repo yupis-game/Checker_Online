@@ -85,15 +85,15 @@ input:focus{border-color:var(--fg)}
 .mbtn:last-child{border-bottom:1px solid var(--line)}
 .mbtn small{font-size:10.5px;font-weight:400;letter-spacing:.28em;color:var(--mut);opacity:.7}
 .mbtn:active{opacity:.45;transform:none}
-.mbtn:nth-of-type(2){animation-delay:.07s}.mbtn:nth-of-type(3){animation-delay:.14s}.mbtn:nth-of-type(4){animation-delay:.21s}
+.mbtn:nth-of-type(2){animation-delay:.07s}.mbtn:nth-of-type(3){animation-delay:.14s}.mbtn:nth-of-type(4){animation-delay:.21s}.mbtn:nth-of-type(5){animation-delay:.28s}
 .msg{font-size:13px;color:#c0504d;margin-top:12px;min-height:18px}
 .ocode{font-size:44px;font-weight:200;letter-spacing:.2em;padding-left:.2em;margin:6px 0;text-align:center;font-variant-numeric:tabular-nums}
 .hint{color:var(--mut);font-size:14px}
 /* 게임 */
 .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:18px;font-weight:700}
 .chip{position:relative;display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid #888;background:#fff;transition:background-color .25s ease}
-.chip.w,.rp.w{background:#fff}
-.chip.b,.rp.b{background:#222}
+.chip.w,.rp.w{background:var(--wc,#fff)}
+.chip.b,.rp.b{background:var(--bc,#222)}
 .rp{position:absolute;inset:-1px;border-radius:50%;border:1px solid #888;pointer-events:none;opacity:0;animation:rip .75s ease-out both}
 @keyframes rip{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.4);opacity:0}}
 #board{position:relative;display:grid;grid-template-columns:repeat(var(--n,8),1fr);width:min(100%,max(220px,calc(100vh - 175px)));width:min(100%,max(220px,calc(100dvh - 140px)));margin:0 auto;box-shadow:0 4px 28px var(--shadow);touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -104,13 +104,40 @@ input:focus{border-color:var(--fg)}
 .sq.sel::before{opacity:.5}
 .sq.last::after{content:"";position:absolute;inset:0;background:rgba(255,255,51,.5);pointer-events:none}
 .pc{position:relative;z-index:1;width:78%;height:78%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:min(5.5vw,26px);box-shadow:2px 2px 4px rgba(0,0,0,.4)}
-.pc.w{background:#fff;color:#222}
-.pc.b{background:#222;color:#fff}
+.pc.w{background:var(--wc,#fff);color:var(--wf,#222);--pr:var(--wr,transparent)}
+.pc.b{background:var(--bc,#222);color:var(--bf,#fff);--pr:var(--br,transparent)}
 .pc svg{display:block;width:60%;height:60%}
 .pc.af{position:absolute;z-index:4;box-shadow:none;opacity:.5;transition:opacity .8s ease-out;pointer-events:none}
+/* 마스터 이상: 말 꾸미기 (바깥 고리 + 안쪽 고리, GM은 안쪽 점 + 빛) */
+.pc.dc::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid var(--pr);opacity:.9;pointer-events:none}
+.pc.dc:not(.k)::after{content:"";position:absolute;inset:27%;background:var(--pr);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none}
+.pt{position:absolute;pointer-events:none;opacity:0;animation:ptf 2.2s ease-out infinite}
+.pt svg,.bs svg{display:block;width:100%;height:100%}
+.bs{position:absolute;pointer-events:none;opacity:0}
+.bs.sp{animation:ptf 1s ease-out forwards}
+.bs.rg{z-index:3;border:1.5px solid currentColor;border-radius:50%;animation:rgf .7s ease-out forwards}
+.bs.bt{z-index:3;animation:bsf .8s ease-out forwards}
+.bs.kp{z-index:0;animation:kpf 1.1s ease-out forwards}
+.bs.st{background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes bsf{0%{transform:translate(0,0) scale(.6) rotate(0);opacity:.85}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot));opacity:0}}
+@keyframes kpf{0%{transform:scale(.3);opacity:0}20%{transform:scale(1);opacity:1}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1.2);opacity:0}}
+@keyframes rgf{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@keyframes ptf{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--rot));opacity:0}}
+.pc.g.k svg{overflow:visible;filter:drop-shadow(0 0 1.5px var(--pr)) drop-shadow(0 0 4px var(--pr)) drop-shadow(0 0 8px var(--pr))}
+.pc.g.k svg path,.pc.g.k svg circle{stroke:var(--pr);stroke-width:.9;stroke-linejoin:round}
 .pc.drop{animation:pcfade .1s ease-out both}
 @keyframes pcfade{from{opacity:0}to{opacity:1}}
 #fx{position:absolute;inset:0;pointer-events:none}
+#res{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:6;padding:min(4vw,18px) 8px;background:rgba(0,0,0,.55);color:#fff;text-align:center;font-size:min(7vw,32px);font-weight:600;letter-spacing:.12em;pointer-events:none;animation:resin .5s ease-out both}
+@keyframes resin{from{opacity:0;transform:translateY(-50%) scaleY(.5)}to{opacity:1;transform:translateY(-50%) scaleY(1)}}
+#clk{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin:-4px 0 10px;font-variant-numeric:tabular-nums}
+#clk span{transition:opacity .2s;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pzi{text-align:center;font-size:13px;margin:-4px 0 10px}
+.puz #undo{display:none}
+.phd{display:flex;justify-content:space-between;align-items:center}
+.phd h1{margin:8px 0 20px}
+.phd .more{padding:6px 0 6px 12px;margin-top:-4px}
+#rpd{font-size:11px;font-weight:400;opacity:.5;margin-left:6px;white-space:nowrap}
 .bdg{position:absolute;z-index:2;top:2%;right:2%;width:34%;height:34%;pointer-events:none}
 .bdg svg{display:block;width:100%;height:100%}
 .bdg.pop svg{animation:pop .7s both}
@@ -161,8 +188,8 @@ input:focus{border-color:var(--fg)}
 #chat{display:none;position:relative}
 .onl #chat{display:block}
 #chat.ua::after{content:"";position:absolute;top:7px;right:10px;width:8px;height:8px;border-radius:50%;background:#e06666}
-#cp{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:min(60vh,420px);background:var(--page);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.22);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;z-index:50}
-#cp .ch{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:6px}
+#cp,#hp{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:min(60vh,420px);background:var(--page);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.22);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;z-index:50}
+#cp .ch,#hp .ch{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:6px}
 #cl{flex:1;overflow-y:auto;padding:2px 0 8px}
 .cm{max-width:80%;width:fit-content;margin:6px 0;padding:7px 11px;border-radius:12px;background:var(--seg);font-size:14px;line-height:1.45;word-break:break-word;-webkit-user-select:text;user-select:text}
 .cm small{display:block;font-size:11px;opacity:.6;margin-bottom:1px}
@@ -174,6 +201,31 @@ input:focus{border-color:var(--fg)}
 .mr.sp{opacity:.55}
 .mr.em{opacity:.4}
 .mh2{margin-top:6px;opacity:.55}
+.hm{color:#2f80ff;font-weight:600}
+.rw.col{display:block}
+.skg{display:flex;flex-wrap:wrap;gap:12px;margin:2px 0}
+.sk{position:relative;width:38px;height:38px;padding:0;border-radius:50%;border:3px solid #b8b8b8;background:linear-gradient(135deg,var(--w) 50%,var(--b) 50%)}
+.sk.lock{opacity:.55}
+.ski{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.sk.on{outline:2px solid var(--fg);outline-offset:2px}
+.sk svg{position:absolute;inset:0;margin:auto;width:18px;height:18px;pointer-events:none}
+.nw{font-style:normal;font-size:10px;color:#2f80ff;margin-left:6px;vertical-align:super;letter-spacing:.04em}
+.tnx{font-size:12px;color:var(--mut);line-height:1.65;padding:0 0 10px;white-space:pre-line}
+/* 티어 승급 방법 (티어마다 선으로 구분) */
+.tl{font-size:12px;color:var(--mut);line-height:1.65}
+.tl .tt2{font-size:12px;color:var(--mut);padding:8px 0 4px;border-top:1px solid var(--line)}
+.tr{border-top:1px solid var(--line);padding:9px 0}
+.tr .tn{font-size:13px;margin-bottom:2px}
+.tr.done{opacity:.4}
+.tr.nx{color:var(--fg)}
+.tr.nx .tn{font-weight:600}
+#hp{height:auto;max-height:min(60vh,420px)}
+#hl{overflow-y:auto;font-size:13px}
+#hl .mr{padding:7px 0;border-bottom:1px solid var(--line)}
+#hl .mr.sp,#hl .mh2{opacity:1}
+.row2{display:none;justify-content:flex-end;margin-top:8px}
+.onl .row2{display:flex}
+#hs{flex:0 0 calc((100% - 16px)/4);padding:10px 4px}
 .cnt{position:relative;font-size:13px;color:var(--mut);text-align:right;line-height:1.5;margin-top:10px}
 .lv{position:absolute;right:0;top:100%;font-size:11px;line-height:1.2;white-space:nowrap;opacity:.85}
 #stxt{position:relative;top:1px}
@@ -190,7 +242,8 @@ input:focus{border-color:var(--fg)}
 <div class="scr" id="menu" hidden>
   <h1 class="mh">Checker</h1>
   <button class="mbtn" data-go="play">플레이<small>PLAY</small></button>
-  <button class="mbtn" data-go="online">온라인전<small>ONLINE</small></button>
+  <button class="mbtn" data-go="online"><span>온라인전<i class="nw">new</i></span><small>ONLINE</small></button>
+  <button class="mbtn" data-go="skins">스킨<small>SKINS</small></button>
   <button class="mbtn" data-go="info">정보<small>INFO</small></button>
   <button class="mbtn" data-go="settings">설정<small>SETTINGS</small></button>
 </div>
@@ -198,7 +251,7 @@ input:focus{border-color:var(--fg)}
 <!-- 플레이 설정 -->
 <div class="scr" id="play" hidden>
   <button class="more back" data-go="menu">← 메뉴</button>
-  <h1>플레이</h1>
+  <div class="phd"><h1>플레이</h1><button class="more" id="dpz">일일퍼즐</button></div>
   <div class="grp"><label>판 크기</label>
     <div class="seg fill" data-k="size"><button data-v="8">8×8</button><button data-v="10">10×10</button></div></div>
   <div class="grp"><label>모드</label>
@@ -232,6 +285,12 @@ input:focus{border-color:var(--fg)}
   <button class="more back" data-go="menu">← 메뉴</button>
   <h1>온라인전</h1>
   <div id="olobby">
+    <div class="grp"><div class="seg fill" data-k="omode"><button data-v="quick">퀵매치</button><button data-v="friend">친선전</button></div></div>
+    <div id="oquick">
+      <div class="card"><div class="hint" style="padding:14px 0">랜덤으로 상대를 찾아 바로 시작합니다.</div></div>
+      <button class="primary" id="qm">매치 찾기</button>
+    </div>
+    <div id="ofriend">
     <div class="card">
       <div class="rw"><label>판 크기</label>
         <div class="seg fill" data-k="size"><button data-v="8">8×8</button><button data-v="10">10×10</button></div></div>
@@ -245,6 +304,13 @@ input:focus{border-color:var(--fg)}
     <button class="primary" id="mk">방 만들기</button>
     <div class="grp" style="margin-top:24px"><label>방 코드로 입장</label>
       <div class="nrow"><input id="jc" inputmode="numeric" maxlength="4" placeholder="4자리 코드"><button id="jn">방 입장</button></div></div>
+    </div>
+  </div>
+  <div id="oq" hidden>
+    <div class="card" style="text-align:center;padding:22px 14px">
+      <div class="hint">퀵매치</div><div class="ocode" style="font-size:26px;letter-spacing:.08em">상대를 찾는 중<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
+    </div>
+    <button class="primary" id="qcan">취소</button>
   </div>
   <div id="owait" hidden>
     <div class="card" style="text-align:center;padding:22px 14px">
@@ -255,6 +321,19 @@ input:focus{border-color:var(--fg)}
   <div class="msg" id="omsg"></div>
 </div>
 
+<!-- 스킨 -->
+<div class="scr" id="skins" hidden>
+  <button class="more back" data-go="menu">← 메뉴</button>
+  <h1>스킨</h1>
+  <div class="card" style="padding:10px 14px 6px">
+    <div class="tnx" style="padding:4px 0 8px">기본 스킨</div>
+    <div class="skg" id="skg2"></div>
+    <div class="tnx" style="padding:16px 0 8px">랭크 스킨</div>
+    <div class="skg" id="skg"></div>
+    <div class="tnx" id="skc" style="padding:14px 0 6px"></div>
+  </div>
+</div>
+
 <!-- 정보 -->
 <div class="scr" id="info" hidden>
   <button class="more back" data-go="menu">← 메뉴</button>
@@ -262,9 +341,10 @@ input:focus{border-color:var(--fg)}
   <div class="card">
     <div class="rw"><label>이름</label><button class="mini" id="nb">변경</button><span class="nv" id="iN"></span><input id="nm" maxlength="12" hidden></div>
     <div class="rw"><label>플레이 시간</label><span id="iT"></span></div>
-    <div class="rw"><label>플레이 횟수</label><span id="iP"></span></div>
     <div class="rw"><label>잡은 체커 수</label><span id="iC"></span></div>
-    <div class="rw"><label>티어</label><span style="color:var(--mut)">준비 중</span></div>
+    <div class="rw"><label>체킹</label><span id="iR"></span></div>
+    <div class="rw"><label id="iTL">티어</label><span id="iTier"></span></div>
+    <div class="tl" id="iNx"></div>
   </div>
   <div class="rules">
     <div class="hd"><h2>규칙</h2><button class="more" id="moreBtn">더보기</button></div>
@@ -293,18 +373,31 @@ input:focus{border-color:var(--fg)}
       <div class="seg" data-k="theme"><button data-v="light">라이트</button><button data-v="dark">다크</button></div></div>
     <div class="rw"><label>효과음</label>
       <div class="seg" data-k="sound"><button data-v="on">켜짐</button><button data-v="off">꺼짐</button></div></div>
+    <div class="rw"><label>티어 표시</label>
+      <div class="seg" data-k="tier"><button data-v="on">보이기</button><button data-v="off">끄기</button></div></div>
+    <div class="rw"><label>코드</label><div class="nrow"><input id="ac" placeholder="코드 입력"><button id="ab">등록</button></div></div>
+    <div class="rw" id="auRow" hidden><label>작자 칭호</label>
+      <div class="seg" data-k="au"><button data-v="on">장착</button><button data-v="off">해제</button></div></div>
+    <div class="msg" id="amsg" style="margin:0 0 10px"></div>
   </div>
 </div>
 
 <!-- 게임 -->
 <div class="scr" id="game" hidden>
-  <div class="bar"><span id="status"><span class="chip" id="chip"></span><span id="stxt"></span></span><span class="cnt" id="count" style="margin:0"></span></div>
+  <div class="bar"><span id="status"><span class="chip" id="chip"></span><span id="stxt"></span><span id="rpd"></span></span><span class="cnt" id="count" style="margin:0"></span></div>
+  <div id="clk" hidden><span id="ck1"></span><span id="ck2"></span></div>
+  <div id="pzi" class="hint" hidden></div>
   <div id="board"></div>
   <div class="row">
     <button id="again">다시 시작</button>
     <button id="undo" class="sm">이전</button>
     <button id="menu2" class="sm">설정</button>
     <button id="chat" class="sm">채팅</button>
+  </div>
+  <div class="row2"><button id="hs" hidden>방 설정</button></div>
+  <div id="hp" hidden>
+    <div class="ch"><span>방 설정</span><button class="more" id="hx">닫기</button></div>
+    <div id="hl"></div>
   </div>
   <div id="cp" hidden>
     <div class="ch"><span>채팅</span><button class="more" id="cx">닫기</button></div>
@@ -333,18 +426,19 @@ const X=s=>3*a*s*(1-s)*(1-s)+3*c*s*s*(1-s)+s*s*s,Y=s=>3*b*s*(1-s)*(1-s)+3*d*s*s*
 const solve=(f,v)=>{let lo=0,hi=1;for(let i=0;i<30;i++){const m=(lo+hi)/2;if(f(m)<v)lo=m;else hi=m}return(lo+hi)/2};
 return{progress:t=>Y(solve(X,t)),timeAt:p=>X(solve(Y,p))}})();
 
-const S={size:8,mode:'cpu',me:'w',firstCpu:'me',first2:'w',level:4,theme:'light',eval:'off',sound:'on',det:'off',firstO:'w',lvW:4,lvB:4};
+const S={size:8,mode:'cpu',me:'w',firstCpu:'me',first2:'w',level:4,theme:'light',eval:'off',sound:'on',det:'off',firstO:'w',lvW:4,lvB:4,au:'off',skin:0,tier:'on',omode:'quick'};
 const CROWN='<svg viewBox="0 0 24 24"><path d="M4 18.5h16v2.2H4zM3.2 7.2l4.6 4.4L12 4.8l4.2 6.8 4.6-4.4-1.9 10H5.1z" fill="currentColor"/><circle cx="3.2" cy="6.8" r="1.6" fill="currentColor"/><circle cx="12" cy="4.2" r="1.6" fill="currentColor"/><circle cx="20.8" cy="6.8" r="1.6" fill="currentColor"/></svg>';
 const BADGE='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e06666" fill-opacity=".9"/><rect x="10.5" y="4.5" width="3" height="10" rx="1.5" fill="#fff"/><circle cx="12" cy="18.5" r="1.8" fill="#fff"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24"><path d="M8 10V7.5a4 4 0 018 0V10" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="10" rx="2.4" fill="#fff" stroke="#222" stroke-width="1.6"/><circle cx="12" cy="15" r="1.5" fill="#222"/></svg>';
 
 let board,turn,over,sel,cands,busy,anim=false,moves,last,flip,noProg,winner,gen=0,hist=[],sqs={},prevMust=new Set(),trans=false,extra=0,RICH=false,grade=null,fadeAt=null,promoKey=null;
-let cur='title',MD='cpu',ME='w',EV=false,NOTE='',counted=false,ON=null,FIRST='w',OPPN='상대',SPEC=false,DROP=0;
+let cur='title',MD='cpu',ME='w',EV=false,NOTE='',counted=false,ON=null,FIRST='w',OPPN='상대',SPEC=false,DROP=0,UNDO=0,RPD=null,QK=false,PZ=null;
 let dbg='';
 
 /* ---------- 저장 (이름·통계·설정) ---------- */
-const P={name:'플레이어'+(1000+Math.floor(Math.random()*9000)),t:0,plays:0,caps:0};
+const P={name:'플레이어'+(1000+Math.floor(Math.random()*9000)),t:0,plays:0,caps:0,clr:{},gm:0,au:0};
 try{const o=JSON.parse(localStorage.getItem('chk')||'{}');Object.assign(P,o);if(o.s)Object.assign(S,o.s)}catch(e){}
-const save=()=>{try{P.s={theme:S.theme,sound:S.sound};localStorage.setItem('chk',JSON.stringify(P))}catch(e){}};
+const save=()=>{try{P.s={theme:S.theme,sound:S.sound,au:S.au,skin:S.skin,tier:S.tier};localStorage.setItem('chk',JSON.stringify(P))}catch(e){}};
 
 /* ---------- 효과음 ---------- */
 let AC=null;
@@ -372,14 +466,114 @@ const sfx=k=>({
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const c=b.classList;
-  sfx(c.contains('primary')?'go':c.contains('mbtn')?'nav':c.contains('back')?'back':b.parentNode.classList.contains('seg')?'tick':'click');
+  sfx(c.contains('primary')?'go':c.contains('mbtn')?'nav':c.contains('back')?'back':(b.parentNode&&b.parentNode.classList.contains('seg'))?'tick':'click');
 });
 
 /* ---------- 화면 이동 ---------- */
 const fmtT=t=>Math.floor(t/3600)+'시간 '+Math.floor(t%3600/60)+'분 '+(t%60)+'초';
+/* ---------- 티어 ---------- */
+/* r=랭크 점수, l=AI 승리 난이도, x=그 승리 횟수 (이전 기능을 쓴 승리는 세지 않아요) */
+const TIERS=[
+  {n:'루키',k:'#3fae5a'},{n:'브론즈',k:'#b9783a',r:50},{n:'실버',k:'#9aa3ad',r:150},
+  {n:'골드',k:'#d9a400',r:300},{n:'플래티넘',k:'#3fb2c4',r:500,l:6,x:1},{n:'다이아몬드',k:'#2f80ff',r:800,l:6,x:5},
+  {n:'마스터',k:'#9b59d0',r:1200,l:8,x:1},{n:'GM',k:'#e04545',r:1800,l:8,x:5}
+];
+/* 랭크 점수: 난이도별 승리 득점 / 패배 감점 (쉬움·보통·어려움·극악), 최대 2000 */
+const RPW={2:10,4:15,6:20,8:30},RPL={2:5,4:5,6:5,8:5},RPMAX=2000;
+/* 티어(루키~GM)별 배율, 난이도 순서 = 쉬움·보통·어려움·극악. 높은 티어일수록 낮은 난이도는 적게 얻고 많이 잃어요 */
+const WMUL=[[1,1,1,1],[.75,1,1,1],[.75,1,1,1],[.5,.75,1,1],[.5,.75,1,1],[.25,.5,.75,1],[.25,.5,.75,1],[0,.25,.5,1]];
+const LMUL=[[1,1,1,1],[1.25,1,1,1],[1.25,1,1,1],[1.5,1.25,1,1],[1.5,1.25,1,1],[1.75,1.5,1.25,1],[1.75,1.5,1.25,1],[2,1.75,1.5,1]];
+/* 티어마다 얻는 말 스킨 (w=백 말, b=흑 말, r=테두리) */
+const SKINS=[
+  {n:'기본',w:'#ffffff',b:'#222222',r:'transparent'},
+  {w:'#f3dcc0',b:'#6b3f1d',r:'#b9783a'},
+  {w:'#f4f6f8',b:'#4b5563',r:'#aab4c0'},
+  {w:'#fff4c2',b:'#7a5c00',r:'#e0b400'},
+  {w:'#e8fbff',b:'#1d4f5c',r:'#5fc6d4'},
+  {w:'#e4efff',b:'#16347f',r:'#3d86ff'},
+  {w:'#f1e8ff',b:'#43176f',r:'#a56be0'},
+  {w:'#ffe6e6',b:'#6e0f0f',r:'#e84a4a'},
+  /* 0번(기본)과 8번부터는 기본 스킨 (누구나 사용, 랭크 효과 없음) */
+  {n:'클래식',w:'#d32f2f',b:'#1f1f1f',r:'transparent'},
+  {n:'로얄',w:'#E7B52C',b:'#54258A',r:'transparent'}
+];
+const tg=t=>'['+t.n+']';
+const tsp=t=>{
+  const e=document.createElement('b');
+  if(t.n==='GM'){e.textContent=tg(t);e.style.color=t.k;return e}
+  const s=document.createElement('span');s.textContent='✦';s.style.color=t.k;
+  e.appendChild(document.createTextNode('['));e.appendChild(s);e.appendChild(document.createTextNode(']'));
+  return e;
+};
+/* 이전 기능 없이 난이도 l 이상에서 이긴 횟수 */
+const lwN=l=>[2,4,6,8].reduce((a,x)=>a+(x>=l&&P.lw&&P.lw[x]?+P.lw[x]:0),0);
+const tierOk=t=>(+P.rp||0)>=(t.r||0)&&(!t.l||lwN(t.l)>=(t.x||1));
+function tierIdx(){let i=0;while(i+1<TIERS.length&&tierOk(TIERS[i+1]))i++;return i}
+/* 지금 장착 중인 스킨 번호 (0=기본, 1 이상=랭크 스킨, 6 이상=말 꾸미기) */
+/* 로얄(9번)은 플레이 시간 1시간 이상, 작자 칭호를 장착하면 전부 열려요 */
+const skinOk=i=>!!(P.au&&S.au==='on')||(i===9?(+P.t||0)>=3600:i>=8||i<=tierIdx());
+const skinIdx=()=>{const k=Math.max(0,Math.min(S.skin|0,SKINS.length-1));return skinOk(k)?k:Math.min(k,tierIdx())};
+const hasAu=()=>P.au&&S.au==='on';
+/* 티어 이름: (브론즈) 처럼 연하게 */
+const tname=t=>{const e=document.createElement('span');e.textContent=' ('+(t.n==='GM'?'그랜드마스터':t.n)+')';e.style.opacity='.5';return e};
+function tierUpd(){
+  const i=tierIdx(),a=$('iTier'),nx=$('iNx');
+  a.textContent='';
+  if(hasAu()){const u=document.createElement('b');u.textContent='[작자] ';u.style.color='#f08c00';a.appendChild(u)}
+  a.appendChild(tsp(TIERS[i]));
+  const tl=$('iTL');tl.textContent='티어';tl.appendChild(tname(TIERS[i]));
+  nx.textContent='';
+  const hd=document.createElement('div');hd.className='tt2';hd.textContent='다음 티어 승급 방법';nx.appendChild(hd);
+  if(i>=TIERS.length-1){const e=document.createElement('div');e.className='tr';e.textContent='최고 티어예요';nx.appendChild(e);return}
+  const t=TIERS[i+1],row=document.createElement('div');row.className='tr';
+  const h=document.createElement('div');h.className='tn';h.appendChild(tsp(t));h.appendChild(document.createTextNode(' '+(t.n==='GM'?'그랜드마스터':t.n)));row.appendChild(h);
+  const L=[];
+  L.push('체킹 '+t.r+'점 이상 ('+Math.min(+P.rp||0,t.r)+'/'+t.r+')');
+  if(t.l)L.push('AI '+LVN[t.l]+' '+(t.x>1?t.x+'회 ':'')+'승리, 이전 기능 사용 시 무효 ('+Math.min(lwN(t.l),t.x)+'/'+t.x+')');
+  L.forEach(v=>{const d=document.createElement('div');d.textContent='· '+v;row.appendChild(d)});
+  nx.appendChild(row);
+}
+/* 말 스킨 적용/선택 */
+/* 색깔별로 쓸 스킨: 내 말은 내 스킨, 온라인 상대 말은 상대가 고른 스킨 */
+function skinOf(c){
+  if(c===ME&&!SPEC)return skinIdx();
+  const r=MD==='online'&&ON&&ON.room,p=r&&r.pl&&r.pl[c],k=p&&r.sk&&r.sk[p.id];
+  return (k>=0&&k<SKINS.length)?k|0:0;
+}
+/* 잔상·꾸미기·킬모션 같은 랭크 효과는 랭크 스킨(0~7)에만 */
+const fxOf=c=>{const k=skinOf(c);return k<8?k:0};
+function applySkin(){
+  const st=R.style;
+  for(const c of['w','b']){
+    const x=SKINS[skinOf(c)];
+    st.setProperty('--'+c+'c',c==='w'?x.w:x.b);
+    st.setProperty('--'+c+'f',c==='w'?x.b:x.w);
+    st.setProperty('--'+c+'r',x.r);
+  }
+}
+function skinsUpd(){
+  const cur=skinIdx(),b1=$('skg'),b2=$('skg2');
+  b1.innerHTML='';b2.innerHTML='';
+  SKINS.forEach((x,i)=>{
+    const ok=skinOk(i),b=document.createElement('button');
+    b.className='sk'+(ok?'':' lock')+(i===cur?' on':'');
+    b.style.cssText='--w:'+x.w+';--b:'+x.b;
+    if(!ok)b.innerHTML=LOCK;
+    b.onclick=()=>{
+      if(!skinOk(i)){$('skc').textContent=i===9?'플레이 시간 1시간 이상 시 획득 ('+Math.min(60,Math.floor((+P.t||0)/60))+'/60분)':tg(TIERS[i])+' 티어 달성 시 획득';return}
+      S.skin=i;save();applySkin();skinsUpd();
+    };
+    if(i>0&&i<8)b1.appendChild(b);
+    else{const w=document.createElement('div');w.className='ski';w.appendChild(b);const l=document.createElement('span');l.textContent=x.n;w.appendChild(l);b2.appendChild(w)}
+  });
+  $('skc').textContent=(cur>0&&cur<8?tg(TIERS[cur]):SKINS[cur].n)+' 스킨 장착 중';
+}
 const ENTER={
-  info:()=>{nameReset();$('nm').value='';$('iT').textContent=fmtT(P.t);$('iP').textContent=P.plays+'회';$('iC').textContent=P.caps+'개'},
-  online:()=>{$('olobby').hidden=false;$('owait').hidden=true;msg('')}
+  play:()=>{$('dpz').textContent=pzDone()?'일일퍼즐 ✓':'일일퍼즐'},
+  info:()=>{nameReset();$('nm').value='';$('iT').textContent=fmtT(P.t);$('iC').textContent=P.caps+'개';$('iR').textContent=(+P.rp||0)+'점';tierUpd()},
+  settings:()=>{$('auRow').hidden=!P.au;$('amsg').textContent=''},
+  skins:()=>skinsUpd(),
+  online:()=>{$('olobby').hidden=false;$('owait').hidden=true;$('oq').hidden=true;msg('')}
 };
 function go(n){
   if(trans||n===cur)return;trans=true;
@@ -407,6 +601,7 @@ $('start').onclick=()=>toGame();
 
 /* ---------- 설정 UI ---------- */
 function syncSetup(){
+  $('oquick').hidden=S.omode!=='quick';$('ofriend').hidden=S.omode!=='friend';
   $('play').dataset.mode=S.mode;
   $('meLabel').textContent=S.mode==='cpu'?'내 말 색':'아래쪽 말 색';
   document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[g.dataset.k])===b.dataset.v)));
@@ -428,8 +623,13 @@ function placeThumbs(){
   });
 }
 window.addEventListener('resize',placeThumbs);
-document.querySelectorAll('.seg button').forEach(b=>{b.onclick=()=>{const k=b.parentNode.dataset.k;S[k]=(k==='level'||k==='size'||k==='lvW'||k==='lvB')?+b.dataset.v:b.dataset.v;if(k==='det')$('detBody').hidden=S.det!=='on';save();syncSetup()}});
+document.querySelectorAll('.seg button').forEach(b=>{b.onclick=()=>{const k=b.parentNode.dataset.k;S[k]=(k==='level'||k==='size'||k==='lvW'||k==='lvB')?+b.dataset.v:b.dataset.v;if(k==='det')$('detBody').hidden=S.det!=='on';save();if(k==='au'){skinsUpd();applySkin()}syncSetup()}});
 $('undo').onclick=()=>undo();
+$('ab').onclick=()=>{
+  const v=$('ac').value.trim(),m=$('amsg');
+  if(v==='725894163'){P.au=1;S.au='on';save();$('auRow').hidden=false;syncSetup();skinsUpd();$('ac').value='';m.style.color='#2f80ff';m.textContent='작자 칭호를 획득했습니다'}
+  else{m.style.color='';m.textContent='올바르지 않은 코드입니다'}
+};
 $('moreBtn').onclick=()=>{const body=$('rulesBody'),o=body.hidden;body.hidden=!o;$('moreBtn').textContent=o?'닫기':'더보기'};
 let editing=false;
 function nameReset(){editing=false;$('nm').hidden=true;$('iN').hidden=false;$('iN').textContent=P.name;$('nb').textContent='변경'}
@@ -471,22 +671,113 @@ confirmBtn('menu2',()=>MD==='online'?'나가기':'설정',exitGame);
 /* 플레이 시간 */
 setInterval(()=>{if(document.hidden)return;P.t++;if(P.t%5===0)save();if(cur==='info')$('iT').textContent=fmtT(P.t)},1000);
 syncSetup();
+applySkin();
 
 /* ---------- 온라인 (Firebase Realtime Database REST) ---------- */
-const db=(p,m,b)=>fetch(DB_URL.replace(/\/$/,'')+'/'+p+'.json',{method:m||'GET',body:b===undefined?undefined:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const db=(p,m,b)=>{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  return fetch(DB_URL.replace(/\/$/,'')+'/'+p+'.json',{method:m||'GET',body:b===undefined?undefined:JSON.stringify(b),signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t));
+};
 const msg=t=>{$('omsg').textContent=t||''};
 const ser=m=>({from:m.from,steps:m.steps.map(s=>({to:s.to,cap:s.cap||null}))});
 const norm=m=>({from:m.from,steps:m.steps.map(s=>({to:s.to,cap:s.cap||null}))});
-function put(i,m,t){db('rooms/'+ON.code+'/mv/'+i,'PUT',ser(m)).catch(()=>{if((t||0)<6)setTimeout(()=>ON&&put(i,m,(t||0)+1),800)})}
+/* 내 수는 서버에 확실히 올라갈 때까지 계속 다시 보내요 (o.pend), 상대 화면과 어긋나지 않게 */
+function put(i,m){const o=ON;if(!o)return;(o.pend=o.pend||{})[i]=m;pushMv(o,i)}
+function pushMv(o,i){
+  const m=o.pend&&o.pend[i];if(!m||m.sending)return;
+  m.sending=1;
+  const d=ser(m);if(QK)d.ts={'.sv':'timestamp'};
+  db('rooms/'+o.code+'/mv/'+i,'PUT',d).then(()=>{m.sending=0;m.at=Date.now()}).catch(()=>{m.sending=0;setTimeout(()=>{if(ON===o&&o.pend&&o.pend[i])pushMv(o,i)},1500)});
+}
 function leaveOnline(){
   if(!ON)return;const o=ON;ON=null;clearInterval(o.tm);if(o.es)o.es.close();chatReset();
   if(!DB_URL||o.dead)return;const p='rooms/'+o.code;
   /* 방장이 나가면 방이 닫혀서 모두 나가져요. 다른 사람은 자기 자리만 지워요 */
   if(o.host||o.wait){db(p,'DELETE').catch(()=>{});return}
-  const u={};u['sp/'+CID]=null;if(o.me)u['pl/'+o.me]=null;
+  const u={};u['sp/'+CID]=null;u['tr/'+CID]=null;u['sk/'+CID]=null;if(o.me)u['pl/'+o.me]=null;
   db(p,'PATCH',u).catch(()=>{});
 }
-function lobbyCancel(){if(ON&&ON.wait){leaveOnline()}}
+function lobbyCancel(){qStop();if(ON&&ON.wait){leaveOnline()}}
+/* ---------- 퀵매치: 대기열(qm)에서 가장 먼저 온 두 명을 짝지어요. 순서는 입장 시각(js) 기준이라 모두 같은 결과를 봐요 ---------- */
+const QMS=300000,QGRACE=3000;
+let QM=null;
+function qStop(){if(!QM)return;const q=QM;QM=null;clearInterval(q.tm);db('rooms/qm/'+CID,'DELETE').catch(()=>{})}
+$('qm').onclick=async()=>{
+  if(!DB_URL)return msg('DB 주소(DB_URL)가 설정되지 않았어요');
+  msg('');
+  try{await db('rooms/qm/'+CID,'PUT',{js:{'.sv':'timestamp'},ts:{'.sv':'timestamp'},n:P.name})}catch(e){return msg('연결에 실패했어요. DB 설정을 확인해 주세요')}
+  const q={busy:false,hostAt:0};QM=q;
+  $('olobby').hidden=true;$('oq').hidden=false;
+  q.tm=setInterval(()=>qPoll(q),1500);qPoll(q);
+};
+$('qcan').onclick=()=>{qStop();leaveOnline();$('oq').hidden=true;$('olobby').hidden=false;msg('')};
+async function qPoll(q){
+  if(q.busy||QM!==q)return;q.busy=true;
+  try{
+    const hb=await db('rooms/qm/'+CID,'PATCH',{ts:{'.sv':'timestamp'}});
+    const all=(await db('rooms/qm'))||{};
+    if(QM!==q)return;
+    const now=hb.ts,live=Object.keys(all).filter(id=>all[id]&&now-all[id].ts<7000);
+    const me=all[CID];
+    if(!(me&&me.p)){const inv=live.find(id=>all[id].p===CID&&all[id].rm);if(inv){await qJoin(q,all[inv].rm);return}}
+    if(me&&me.p){
+      if(!q.hostAt)q.hostAt=Date.now();
+      if(Date.now()-q.hostAt>12000){leaveOnline();q.hostAt=0;await db('rooms/qm/'+CID,'PATCH',{p:null,rm:null})}
+      return;
+    }
+    q.hostAt=0;
+    const taken=new Set(live.map(id=>all[id].p).filter(Boolean));
+    const free=live.filter(id=>!all[id].p&&!taken.has(id)).sort((a,b)=>(all[a].js||0)-(all[b].js||0)||(a<b?-1:1));
+    if(free.length>=2&&free[0]===CID)await qHost(q,free[1]);
+  }catch(e){}finally{q.busy=false}
+}
+async function qHost(q,gid){
+  let code;
+  for(let i=0;i<6;i++){code=String(1000+Math.floor(Math.random()*9000));if(!await db('rooms/'+code))break}
+  const hc=Math.random()<.5?'w':'b',first=Math.random()<.5?'w':'b';
+  const rm={size:8,first,ev:'off',hid:CID,pl:{[hc]:{id:CID,n:P.name}},st:'wait',rn:0,ts:Date.now(),qk:1,sk:{[CID]:skinIdx()}};
+  if(S.tier==='on')rm.tr={[CID]:tierIdx()};
+  await db('rooms/'+code,'PUT',rm);
+  if(QM!==q){db('rooms/'+code,'DELETE').catch(()=>{});return}
+  ON={code,host:true,wait:true,n:0,rn:0,busy:false,tm:setInterval(poll,1500)};listen(ON);
+  q.hostAt=Date.now();
+  await db('rooms/qm/'+CID,'PATCH',{p:gid,rm:code});
+}
+async function qJoin(q,code){
+  const r=await db('rooms/'+code);
+  if(!r||r.st!=='wait'||!r.qk)return;
+  const fc=(r.pl&&r.pl.w)?'b':'w';
+  await db('rooms/'+code,'PATCH',Object.assign({['pl/'+fc]:{id:CID,n:P.name},st:'play',t0:{'.sv':'timestamp'}},shareInfo()));
+  qStop();
+  ON={code,host:false,wait:false,n:0,rn:r.rn||0,busy:false,tm:setInterval(poll,1500)};listen(ON);
+  toGame({size:r.size,me:fc,first:r.first||'w',ev:r.ev,qk:1});
+}
+/* 퀵매치 시계: 서버 시각 기준. 각자 5분, 내 차례일 때만 줄어요 */
+async function calcOff(o){
+  try{const a=Date.now(),v=await db('rooms/'+o.code+'/pg/'+CID,'PUT',{t:{'.sv':'timestamp'}}),b=Date.now();o.off=v.t-(a+b)/2}catch(e){o.offB=0}
+}
+function qClock(r){
+  if(!r||r.t0==null)return null;
+  const rem={w:QMS,b:QMS};let c=r.first||'w',prev=r.t0+QGRACE;
+  for(const m of Object.values(r.mv||{})){if(!m||m.ts==null)break;rem[c]-=Math.max(0,m.ts-prev);prev=m.ts;c=opp(c)}
+  return {rem,turn:c,since:prev};
+}
+const fmtC=ms=>{const s=Math.ceil(Math.max(0,ms)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function qTimeout(c){
+  if(over)return;
+  over=true;winner=opp(c);sel=null;cands=[];
+  endStats();render();
+  if(ON)db('rooms/'+ON.code,'PATCH',{to:c}).catch(()=>{});
+}
+setInterval(()=>{
+  if(!QK||cur!=='game'||!ON||!ON.room)return;
+  const C=qClock(ON.room),rem=C?{w:C.rem.w,b:C.rem.b}:{w:QMS,b:QMS};
+  let run=null;
+  if(C&&ON.off!==undefined&&!over&&ON.act){run=C.turn;rem[run]-=Date.now()+ON.off-C.since}
+  const c2=ME||'w',c1=opp(c2);
+  [[1,c1],[2,c2]].forEach(([i,c])=>{const e=$('ck'+i);e.textContent=nm(c)+' '+fmtC(rem[c]);e.style.opacity=run===c?1:.45});
+  if(run&&rem[run]<=0)qTimeout(run);
+},250);
 $('ocan').onclick=()=>{leaveOnline();$('olobby').hidden=false;$('owait').hidden=true;msg('')};
 $('mk').onclick=async()=>{
   if(!DB_URL)return msg('DB 주소(DB_URL)가 설정되지 않았어요');
@@ -494,7 +785,9 @@ $('mk').onclick=async()=>{
   try{
     let code;
     for(let i=0;i<6;i++){code=String(1000+Math.floor(Math.random()*9000));if(!await db('rooms/'+code))break}
-    await db('rooms/'+code,'PUT',{size:S.size,first:S.firstO,ev:S.eval,hid:CID,pl:{[S.me]:{id:CID,n:P.name}},st:'wait',rn:0,ts:Date.now()});
+    const rm={size:S.size,first:S.firstO,ev:S.eval,hid:CID,pl:{[S.me]:{id:CID,n:P.name}},st:'wait',rn:0,ts:Date.now(),sk:{[CID]:skinIdx()}};
+    if(S.tier==='on')rm.tr={[CID]:tierIdx()};
+    await db('rooms/'+code,'PUT',rm);
     ON={code,host:true,wait:true,n:0,rn:0,busy:false,tm:setInterval(poll,1500)};listen(ON);
     $('ocode').textContent=code;$('olobby').hidden=true;$('owait').hidden=false;
   }catch(e){msg('연결에 실패했어요. DB 설정을 확인해 주세요')}
@@ -506,25 +799,30 @@ $('jn').onclick=async()=>{
   try{
     const r=await db('rooms/'+code);
     if(!r)return msg('방을 찾을 수 없습니다');
+    if(r.qk)return msg('퀵매치 방에는 입장할 수 없어요');
     if(r.st==='play'){
-      await db('rooms/'+code+'/sp','PATCH',{[CID]:P.name});
+      await db('rooms/'+code,'PATCH',Object.assign({['sp/'+CID]:P.name},shareInfo()));
       ON={code,host:false,wait:false,n:0,rn:r.rn||0,busy:false,tm:setInterval(poll,1500)};listen(ON);
       toGame({size:r.size,me:'',first:r.first||'w',ev:r.ev,spec:true});return;
     }
     if(r.st!=='wait')return msg('종료된 방입니다');
     const fc=(r.pl&&r.pl.w)?'b':'w';
-    await db('rooms/'+code,'PATCH',{['pl/'+fc]:{id:CID,n:P.name},st:'play'});
+    await db('rooms/'+code,'PATCH',Object.assign({['pl/'+fc]:{id:CID,n:P.name},st:'play'},shareInfo()));
     ON={code,host:false,wait:false,n:0,rn:r.rn||0,busy:false,tm:setInterval(poll,1500)};listen(ON);
     toGame({size:r.size,me:fc,first:r.first||'w',ev:r.ev});
   }catch(e){msg('입장에 실패했어요')}
 };
 const PN={w:'',b:''},CID=Math.random().toString(36).slice(2,8),LVN={2:'쉬움',4:'보통',6:'어려움',8:'극악'};
+const shareInfo=()=>{const u={['sk/'+CID]:skinIdx()};if(S.tier==='on')u['tr/'+CID]=tierIdx();return u};
+/* 온라인 티어 표시: 별만 (끄면 내 티어도 안 보내고 남의 티어도 안 봐요) */
+const tierTag=(r,id)=>{if(S.tier==='off'||!r||!r.tr)return null;const t=r.tr[id];return TIERS[t]?tsp(TIERS[t]):null};
 const nm=c=>MD==='online'?(PN[c]||(c===ME?P.name:OPPN)):NM[c];
 /* 실시간 연결(SSE): DB가 바뀌면 바로 알려줘서 렉이 거의 없어요 */
 function listen(o){
   try{
     const es=new EventSource(DB_URL.replace(/\/$/,'')+'/rooms/'+o.code+'.json');
     o.es=es;
+    es.onerror=()=>{if(es.readyState===2&&ON===o)setTimeout(()=>{if(ON===o){try{es.close()}catch(e){}listen(o)}},2000)};
     const set=(path,val)=>{
       const ks=path.split('/').filter(Boolean);
       if(!ks.length){o.room=val;return}
@@ -540,7 +838,7 @@ function listen(o){
 }
 /* ---------- 채팅 ---------- */
 function chatReset(keep){
-  $('cl').innerHTML='';if(!keep)$('cp').hidden=true;$('chat').classList.remove('ua');
+  $('cl').innerHTML='';if(!keep){$('cp').hidden=true;$('hp').hidden=true}$('chat').classList.remove('ua');
   if(ON)ON.cs=new Set();
 }
 function chatUpd(o,c){
@@ -551,7 +849,7 @@ function chatUpd(o,c){
     const m=c[k];if(!m||typeof m.t!=='string')continue;
     const mine=m.u===CID,d=document.createElement('div');
     d.className='cm'+(mine?' me':'')+(m.v?' sp':'');
-    if(!mine){const sm=document.createElement('small');sm.textContent=(m.n||'상대')+(m.v?' · 관전':'');d.appendChild(sm)}
+    if(!mine){const sm=document.createElement('small');sm.textContent=(m.n||'상대')+(m.v?' · 관전':'');const tt=tierTag(o.room,m.u);if(tt){sm.appendChild(document.createTextNode(' '));sm.appendChild(tt)}d.appendChild(sm)}
     d.appendChild(document.createTextNode(m.t));
     box.appendChild(d);add=true;
     if(!mine&&$('cp').hidden){$('chat').classList.add('ua');sfx('tick')}
@@ -564,29 +862,38 @@ function chatSend(){
   $('ci').value='';
   db('rooms/'+ON.code+'/chat','POST',{n:P.name,u:CID,v:SPEC?1:0,t:v.slice(0,100)}).catch(()=>{});
 }
-$('chat').onclick=()=>{$('cp').hidden=false;$('chat').classList.remove('ua');const b=$('cl');b.scrollTop=b.scrollHeight};
+$('chat').onclick=()=>{$('hp').hidden=true;$('cp').hidden=false;$('chat').classList.remove('ua');const b=$('cl');b.scrollTop=b.scrollHeight};
 $('cx').onclick=()=>{$('cp').hidden=true};
+$('hs').onclick=()=>{$('cp').hidden=true;$('hp').hidden=false};
+$('hx').onclick=()=>{$('hp').hidden=true};
 $('cs').onclick=chatSend;
 $('ci').onkeydown=e=>{if(e.key==='Enter')chatSend()};
 /* 참가자 목록: 플레이어와 관전자 (방장은 내리기/올리기/방장 넘기기 가능) */
 function memUpd(o,r){
-  const box=$('sl'),pl=r.pl||{},sp=r.sp||{},host=r.hid===CID;
-  box.innerHTML='';
-  const row=(txt,cls,acts)=>{
-    const d=document.createElement('div');d.className='mr '+cls;
-    const s=document.createElement('span');s.textContent=txt;d.appendChild(s);
-    if(host)acts.forEach(a=>{const b=document.createElement('button');b.className='mini';b.textContent=a[0];b.onclick=a[1];d.appendChild(b)});
-    box.appendChild(d);
+  const pl=r.pl||{},sp=r.sp||{},host=r.hid===CID,empty=pl.w?(pl.b?'':'b'):'w';
+  const fill=(box,act)=>{
+    box.innerHTML='';
+    const row=(txt,cls,acts,hm,id)=>{
+      const d=document.createElement('div');d.className='mr '+cls;
+      const s=document.createElement('span');
+      if(hm){const b=document.createElement('b');b.className='hm';b.textContent='[방장]';s.appendChild(b);s.appendChild(document.createTextNode(' '))}
+      s.appendChild(document.createTextNode(txt));const tt=id&&tierTag(r,id);if(tt){s.appendChild(document.createTextNode(' '));s.appendChild(tt)}d.appendChild(s);
+      if(act)acts.forEach(a=>{const b=document.createElement('button');b.className='mini';b.textContent=a[0];b.onclick=a[1];d.appendChild(b)});
+      box.appendChild(d);
+    };
+    ['w','b'].forEach(c=>{
+      const p=pl[c];
+      if(p)row(NM[c]+' · '+p.n,'pl',[['내리기',()=>demote(c)]].concat(r.hid!==p.id?[['방장 위임',()=>giveHost(p.id)]]:[]),r.hid===p.id,p.id);
+      else row(NM[c]+' · 비어 있음','pl em',[]);
+    });
+    const ids=Object.keys(sp),h=document.createElement('div');
+    h.className='mh2';h.textContent='관전자 ('+ids.length+')';box.appendChild(h);
+    ids.forEach(id=>row(sp[id],'sp',(empty?[['참가',()=>promote(id,sp[id],empty)]]:[]).concat(r.hid!==id?[['방장 위임',()=>giveHost(id)]]:[]),r.hid===id,id));
   };
-  const empty=pl.w?(pl.b?'':'b'):'w';
-  ['w','b'].forEach(c=>{
-    const p=pl[c];
-    if(p)row((r.hid===p.id?'★ ':'')+NM[c]+' · '+p.n,'pl',[['내리기',()=>demote(c)]].concat(r.hid!==p.id?[['방장',()=>giveHost(p.id)]]:[]));
-    else row(NM[c]+' · 비어 있음','pl em',[]);
-  });
-  const ids=Object.keys(sp),h=document.createElement('div');
-  h.className='mh2';h.textContent='관전자 ('+ids.length+')';box.appendChild(h);
-  ids.forEach(id=>row((r.hid===id?'★ ':'')+sp[id],'sp',(empty?[['참가',()=>promote(id,sp[id],empty)]]:[]).concat(r.hid!==id?[['방장',()=>giveHost(id)]]:[])));
+  fill($('sl'),false);
+  if(host)fill($('hl'),true);
+  $('hs').hidden=!host||!!r.qk;
+  if(!host)$('hp').hidden=true;
 }
 function hostAct(u){
   const o=ON;if(!o||!o.host)return;
@@ -599,7 +906,7 @@ function giveHost(id){hostAct({hid:id})}
 /* 같은 방에서 다시 시작: 방의 판 번호(rn)를 올리고 수 기록을 지워요 */
 function rematch(){
   const o=ON;if(!o||!o.host||!o.act||!over||NOTE)return;
-  db('rooms/'+o.code,'PATCH',{rn:(o.rn||0)+1,mv:null}).catch(()=>{});
+  db('rooms/'+o.code,'PATCH',{rn:rnx(),mv:null}).catch(()=>{});
 }
 function sync(){const o=ON;if(o&&o.room)handle(o,o.room)}
 /* 안전망: 실시간 연결이 끊겨도 1.5초마다 확인해요 */
@@ -607,6 +914,8 @@ async function poll(){
   const o=ON;if(!o||o.busy)return;o.busy=true;
   try{const r=await db('rooms/'+o.code);if(ON!==o)return;o.room=r;handle(o,r)}catch(e){}finally{o.busy=false}
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ON)poll()});
+window.addEventListener('online',()=>{if(ON)poll()});
 const roleOf=pl=>pl&&pl.w&&pl.w.id===CID?'w':pl&&pl.b&&pl.b.id===CID?'b':'';
 function handle(o,r){
   if(ON!==o)return;
@@ -619,16 +928,20 @@ function handle(o,r){
   }
   const pl=r.pl||{};
   o.host=r.hid===CID;o.me=roleOf(pl);o.act=!!(pl.w&&pl.b);
-  PN.w=pl.w?pl.w.n:'';PN.b=pl.b?pl.b.n:'';
+  PN.w=pl.w?pl.w.n:'';PN.b=pl.b?pl.b.n:'';applySkin();
+  if(r.qk&&r.t0!=null&&o.off===undefined&&!o.offB){o.offB=1;calcOff(o)}
+  againUpd();
+  if(o.pend)for(const i in o.pend){const m=o.pend[i];if(r.mv&&r.mv[i]!=null)delete o.pend[i];else if(!m.sending&&Date.now()-(m.at||0)>4000)pushMv(o,i)}
   if(r.chat)chatUpd(o,r.chat);
   memUpd(o,r);
-  if(o.wait){if(r.st==='play'){o.wait=false;toGame({size:r.size,me:o.me,first:r.first||'w',ev:r.ev,spec:!o.me})}return}
+  if(o.wait){if(r.st==='play'){o.wait=false;qStop();toGame({size:r.size,me:o.me,first:r.first||'w',ev:r.ev,spec:!o.me,qk:r.qk})}return}
   if(cur!=='game'||!board)return;
   if((r.rn||0)!==(o.rn||0)){
-    o.rn=r.rn||0;o.n=0;o.had=o.act;
-    startGame(false,{me:o.me,size:r.size,first:r.first||'w',ev:r.ev,spec:!o.me});return;
+    o.rn=r.rn||0;o.n=0;o.had=o.act;o.pend={};
+    startGame(false,{me:o.me,size:r.size,first:r.first||'w',ev:r.ev,spec:!o.me,qk:r.qk});return;
   }
   if(o.act)o.had=true;
+  if(r.qk&&r.to&&!over&&o.act){qTimeout(r.to);return}
   if(o.had&&!o.act){
     if(!over){over=true;winner=pl.w?'w':pl.b?'b':null;NOTE=(o.me&&winner===o.me)?'상대가 나가 이겼습니다':'플레이어가 나갔습니다';render()}
     else if(!NOTE){NOTE=o.me?'상대가 나갔습니다':'플레이어가 나갔습니다';render()}
@@ -810,6 +1123,7 @@ function sacRaw(b,me,m){
 const sacCheck=(b,me,m,v)=>sacRaw(b,me,m)&&v>=mat(b,me)+60&&v<9000;
 const RND={2:.8,4:.25,6:.05};
 function pickMove(){
+  if(MD==='puz')return puzPick();
   const lv=MD==='aia'?(turn==='w'?S.lvW:S.lvB):S.level,rnd=RND[lv]||0,blunder=Math.random()<rnd;
   if(lv===2)return blunder?moves[Math.floor(Math.random()*moves.length)]:easyMove();
   const {mg,qx}=LV[lv],d=DEP(LV[lv].d),me=turn;
@@ -883,6 +1197,32 @@ const GSYM={
 };
 const gBadge=g=>`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.2" fill="${GCOL[g]}" stroke="#fff" stroke-width="1.6"/>${GSYM[g]}</svg>`;
 
+/* ---------- 일일퍼즐: 미리 검증한 문제 중 오늘 날짜로 한 문제. 흑은 고정된 방식으로 응수해요 ---------- */
+const PZP=[[".b...b.bw.b...b........b.........b.....w....w..........ww.w.w.w.",3,1],[".....b.bb.b.............b.....w.........b.w...b..w......w.w...w.",3,-1],["...b...b..b.b.b..b.b.b.bw........w.b.w.............w.w.w..w.w.w.",3,-1],[".....b.bw.b.................b......b....w...............w...w.w.",3,0],[".....b.bb.....b......b.w.............b.wb..........w...ww.w...w.",3,0],[".b.b.b....b......b.b.b.bb........w.....bw.w...w..w.w.w....w.w.w.",3,0],[".b.b.b.bb.....b......b........b..b.w...w......w....w.w..w.w.w.w.",3,0],[".b...b.bb.b.b.b........w................w.w...w......w....w.w.w.",3,1],[".b...b.bb...b.b........bb.b..........w..w........w.w.w.ww.w...w.",3,0],[".b.b.b.wKb.b.b....b........b.w..........b.........w.w...w..w.w.w.",3,-1],[".b......b.b.b........b.bb...b.b..w........w.w.w..w...w.ww.w.....",3,0],[".b......b...b.b........bb..............w....w.w.........w...w.w.",3,0],["...b...bb.b...b.........b.b...w...............w....w...w..w.w.w.",3,0],["...b.b.b.............b.b......b..b...w.w....w....w...w....w...w.",3,0],[".b...b.bb...b........b.bb...b..........ww.w......w.w.w..w...w.w.",3,0],[".b...b.bb.b...b........b...........b..........w..w...w.ww.w.w.w.",3,0],[".b.....bb.b.b.b..b.....bb.w........w...bw.w........w.w..w.w.w.w.",3,0],[".b.b...bb.b...b......b.b....b....w.w.b.w..w........w.w.w..w...w.",3,-1],[".b.b.b.bb.....b..b.....bb...w.b....w....b.....w..w.w...ww.w.w.w.",3,-1],[".....b......b.b..b......b.....b..w......w.w............wK..w...w.",3,0],[".....b.b..w.b..........bb........................w.w.w.b......w.",3,-1],[".b.b.b.b..b.b........b.w..b..........w..w...w......w....w.w.w.w.",3,1],[".b...b......b.b.............b...........w...w.b..w......w.....w.",3,-1],["...b.b.b.........b.....b..b.wK..........bw.....w......w..w.....w.",3,-1],["...b...bb.b.b....b..........b..........ww........w...w.ww.....w.",3,0],[".b...b.b..b......b...b.wb..........................w.w.ww.w.w.w.",3,1],[".b.b....b..........w.b.bb.....b........w......w..w...w........w.",3,-1],[".b.b....b.b.b.b......b.b....w....b.w.............w.w.w.ww...w.w.",3,0],["...b...b....b.............b.b..........ww.w.............w...w.w.",3,1],["...b.b..b........b...b....b..........w..w..............ww.w...w.",3,0],[".b.....bb.b.b..........b..w...b...............w..w...w.ww.w...w.",3,1]];
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const pzIdx=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%PZP.length};
+const pzDone=()=>P.pz===todayKey();
+function pzParse(s){const b=Array.from({length:8},()=>Array(8).fill(null));let i=0;for(const ch of s){if(ch==='K'){b[Math.floor((i-1)/8)][(i-1)%8].k=true;continue}if(ch!=='.')b[Math.floor(i/8)][i%8]={c:ch,k:false};i++}return b}
+const puzBoard=()=>PZ.b.map(r=>r.map(p=>p?{c:p.c,k:p.k}:null));
+function puzPick(){
+  RICH=true;QX=2;TT=null;
+  let best=-Infinity,pick=moves[0];
+  for(const m of moves){const v=search(applyMove(board,m),'w',3,-Infinity,Infinity,'b');if(v>best){best=v;pick=m}}
+  return pick;
+}
+function puzCheck(){
+  let w=0,b=0;for(const r of board)for(const p of r)if(p){if(p.c==='w')w++;else b++}
+  PZ.gain=w-b-PZ.d0;
+  let res=null;
+  if(b===0||PZ.gain>=2||(!moves.length&&turn==='b'))res=true;
+  else if((!moves.length&&turn==='w')||(turn==='w'&&PZ.used>=PZ.k))res=false;
+  if(res===null)return false;
+  over=true;winner=res?'w':'b';NOTE=res?'퍼즐 성공':'퍼즐 실패';
+  if(res){P.pz=todayKey();save()}
+  sfx(res?'win':'lose');render();return true;
+}
+$('dpz').onclick=()=>toGame({puz:1});
+
 /* ---------- 이동 실행 ---------- */
 function runSteps(m,done){
   const g=gen;let cur=m.from,i=0;
@@ -901,9 +1241,10 @@ function runSteps(m,done){
     if(crown)promoKey=s.to.join();
     board[s.to[0]][s.to[1]]={c:pc.c,k:pc.k||crown};
     const from=cur;cur=s.to;
+    /* 킹은 항상 잔상, 랭크 스킨을 끼면 일반 말도 잔상 */
     playMove(from,s.to,ghost,crown,()=>{
       if(i<m.steps.length){anim=true;setTimeout(()=>{if(g===gen)next()},REST)}else next();
-    },wasKing);
+    },wasKing||fxOf(pc.c)>0);
   };
   next();
 }
@@ -912,7 +1253,7 @@ function afterimage(a,b,f,br,proto,op){
   const w=a.width,ps=w*0.78;
   const x=a.left-br.left+(b.left-a.left)*f+(w-ps)/2,y=a.top-br.top+(b.top-a.top)*f+(w-ps)/2;
   const el=proto.cloneNode(true);
-  el.removeAttribute('style');el.innerHTML='';el.classList.add('af');
+  el.removeAttribute('style');el.innerHTML='';el.classList.add('af');el.classList.remove('dc','g','au','drop','kflip');
   el.style.cssText=`left:${x}px;top:${y}px;width:${ps}px;height:${ps}px;opacity:${op}`;
   $('fx').appendChild(el);
   requestAnimationFrame(()=>{requestAnimationFrame(()=>{el.style.opacity='0'})});
@@ -938,7 +1279,12 @@ function playMove(from,to,ghost,crown,done,trail){
       for(let i=0;i<n;i++){const t=DUR*i/n;setTimeout(()=>{if(g===gen)afterimage(a,b,ease.progress(t/DUR),br,pc,op)},t)}
     }
   }
-  if(ghost)setTimeout(()=>{if(g!==gen)return;const gp=sqs[ghost.key].querySelector('.pc');if(gp)gp.remove()},Math.round(DUR*ease.timeAt(ghost.frac)));
+  const mp0=board[to[0]][to[1]];
+  if(mp0&&mp0.k&&!crown&&fxOf(mp0.c)>=7){
+    const [x0,y0]=cellXY(from[0],from[1]),[x1,y1]=cellXY(to[0],to[1]),n2=Math.min(14,Math.max(3,Math.ceil(Math.hypot(x1-x0,y1-y0)/(100/N)*2)));
+    for(let i=0;i<n2;i++){const t=DUR*i/n2;setTimeout(()=>{if(g===gen){const f=ease.progress(t/DUR);fly(x0+(x1-x0)*f,y0+(y1-y0)*f,mp0.c)}},t)}
+  }
+  if(ghost)setTimeout(()=>{if(g!==gen)return;const gp=sqs[ghost.key].querySelector('.pc');if(gp)gp.remove();const mp=board[to[0]][to[1]],ks=mp?fxOf(mp.c):0;if(ks>=6)burst(ghost.key,mp.c,ks>=7)},Math.round(DUR*ease.timeAt(ghost.frac)));
   setTimeout(()=>{if(g!==gen)return;anim=false;done()},DUR);
 }
 
@@ -957,7 +1303,7 @@ function cpuMove(){
 function humanMove(m){
   const p0=board[m.from[0]][m.from[1]],pre=EV?clone(board):null;
   noProg=(!p0.k||m.steps.some(s=>s.cap))?0:noProg+1;
-  P.caps+=capCount(m);save();
+  if(MD==='puz')PZ.used++;else{P.caps+=capCount(m);save()}
   if(MD==='online'&&ON)put(ON.n++,m);
   sel=null;cands=[];
   if(grade)fadeAt=performance.now();
@@ -970,18 +1316,22 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const snap=()=>({board:clone(board),turn,noProg,last:clone(last||[]),gr:grade});
 
 function startGame(enter,o){
-  if(o){MD='online';ME=o.me;N=+o.size;EV=o.ev==='on';FIRST=o.first||'w';SPEC=!!o.spec}
-  else if(enter||MD!=='online'){MD=S.mode;ME=S.me;N=+S.size;EV=S.eval==='on';SPEC=false}
+  if(o&&o.puz){MD='puz';ME='w';N=8;EV=false;FIRST='w';SPEC=false;QK=false;const e=PZP[pzIdx()];PZ={b:pzParse(e[0]),k:e[1],d0:e[2],used:0,gain:0}}
+  else if(o){MD='online';ME=o.me;N=+o.size;EV=o.ev==='on';FIRST=o.first||'w';SPEC=!!o.spec;QK=!!o.qk}
+  else if(MD==='puz'&&!enter){PZ.used=0;PZ.gain=0}
+  else if(enter||MD!=='online'){MD=S.mode;ME=S.me;N=+S.size;EV=S.eval==='on';SPEC=false;QK=false}
   $('game').classList.toggle('onl',MD==='online');
   $('game').classList.toggle('spec',SPEC);
   $('game').classList.toggle('aia',MD==='aia');
+  $('game').classList.toggle('puz',MD==='puz');
+  $('clk').hidden=!QK;
   $('menu2').textContent=MD==='online'?'나가기':'설정';
   chatReset(!enter&&!!o);
   $('chip').dataset.c='';
   $('board').style.setProperty('--n',N);
-  gen++;hist=[];promoKey=null;grade=null;fadeAt=null;dbg='';NOTE='';counted=false;board=newBoard();over=false;sel=null;cands=[];busy=false;anim=false;last=[];noProg=0;winner=null;
-  flip=ME==='b';
-  turn=MD==='online'?FIRST:(MD==='2p'||MD==='aia')?S.first2:(S.firstCpu==='me'?ME:opp(ME));
+  gen++;hist=[];promoKey=null;grade=null;fadeAt=null;dbg='';NOTE='';counted=false;UNDO=0;RPD=null;board=MD==='puz'?puzBoard():newBoard();over=false;sel=null;cands=[];busy=false;anim=false;last=[];noProg=0;winner=null;
+  flip=ME==='b';applySkin();
+  turn=MD==='puz'?'w':MD==='online'?FIRST:(MD==='2p'||MD==='aia')?S.first2:(S.firstCpu==='me'?ME:opp(ME));
   const gm=$('game');
   if(enter){gm.classList.add('enter');setTimeout(()=>gm.classList.remove('enter'),2000)}
   gm.hidden=false;
@@ -995,7 +1345,20 @@ function startGame(enter,o){
 }
 
 function endStats(){
-  if(counted||SPEC||MD==='aia')return;counted=true;P.plays++;save();
+  if(counted||SPEC||MD==='aia')return;counted=true;P.plays++;
+  /* 랭크 점수: AI 대결만 (온라인·2인 제외). 승리=(득점+연승 보너스)x티어 배율-이전 횟수x2, 무승부=없음, 패배=감점 */
+  if(MD==='cpu'){
+    const lv=S.level,before=+P.rp||0,ti=tierIdx(),li=lv/2-1;
+    if(winner===ME){
+      P.st=(+P.st||0)+1;
+      const g=Math.max(0,Math.round((RPW[lv]+(P.st>=2?Math.min(P.st,10):0))*WMUL[ti][li])-UNDO*2);
+      P.rp=Math.min(RPMAX,before+g);RPD=P.rp-before;
+      if(!UNDO){P.lw=P.lw||{};P.lw[lv]=(+P.lw[lv]||0)+1}
+    }else if(winner){
+      P.st=0;P.rp=Math.max(0,before-Math.round(RPL[lv]*LMUL[ti][li]));RPD=P.rp-before;
+    }else RPD=0;
+  }
+  save();
   sfx(winner===null?'move':(MD==='2p'||winner===ME)?'win':'lose');
 }
 
@@ -1003,12 +1366,13 @@ function startTurn(){
   hist.push(snap());
   moves=genMoves(board,turn);
   prevMust=new Set();
+  if(MD==='puz'&&puzCheck())return;
   if(!moves.length){over=true;winner=opp(turn);endStats();render();return}
   if(noProg>=50){over=true;winner=null;endStats();render();return}
   render();
   if(MD==='online')setTimeout(sync,0);
   const d=500+extra;extra=0;
-  if((MD==='cpu'||MD==='aia')&&!isHuman()){busy=true;const g=gen;setTimeout(()=>{if(g===gen)cpuMove()},d)}
+  if((MD==='cpu'||MD==='aia'||MD==='puz')&&!isHuman()){busy=true;const g=gen;setTimeout(()=>{if(g===gen)cpuMove()},d)}
 }
 
 function canUndo(){
@@ -1021,12 +1385,12 @@ function restore(s){
   startTurn();
 }
 function undo(){
-  if(MD==='online'||busy||anim||(!over&&!isHuman()))return;
+  if(MD==='puz'||MD==='online'||busy||anim||(!over&&!isHuman()))return;
   if(!canUndo())return;
   hist.pop();
   let s;
   while(hist.length){s=hist.pop();if(MD==='2p'||s.turn===ME)break}
-  restore(s);
+  UNDO++;restore(s);
 }
 
 function pathKeys(){
@@ -1062,8 +1426,42 @@ function buildBoard(){
   const fx=document.createElement('div');fx.id='fx';el.appendChild(fx);
 }
 
+/* 칸 중심 좌표(판 크기 대비 %) */
+const cellXY=(r,c)=>[((flip?N-1-c:c)+.5)*100/N,((flip?N-1-r:r)+.5)*100/N];
+const rdir=()=>{const a=Math.random()*Math.PI*2,d=120+Math.random()*140;return `--dx:${Math.round(Math.cos(a)*d)}%;--dy:${Math.round(Math.sin(a)*d)}%;--rot:${Math.round(Math.random()*240-120)}deg`};
+/* GM 킹: 말 뒤(판 위 레이어)에서 작은 왕관이 360° 흩날려요 */
+function spark(r,c,col){
+  const fx=$('fx');if(!fx)return;
+  const sz=100/N*.34,[x,y]=cellXY(r,c);
+  for(let q=0;q<5;q++){
+    const t=document.createElement('i');
+    t.className='pt';
+    t.style.cssText=`left:${x-sz/2}%;top:${y-sz/2}%;width:${sz}%;height:${sz}%;color:var(--${col}r);${rdir()};animation-delay:-${(Math.random()*2.2).toFixed(2)}s`;
+    t.innerHTML=CROWN;fx.appendChild(t);
+  }
+}
+/* GM 킹 이동 중에도 지나간 자리에서 흩날려요 */
+function fly(x,y,col){
+  const fx=$('fx');if(!fx)return;
+  const sz=100/N*.34,t=document.createElement('i');
+  t.className='bs sp';
+  t.style.cssText=`left:${x-sz/2}%;top:${y-sz/2}%;width:${sz}%;height:${sz}%;color:var(--${col}r);${rdir()}`;
+  t.innerHTML=CROWN;fx.appendChild(t);setTimeout(()=>t.remove(),1100);
+}
+/* 킬 모션: 잡힌 자리에 약간 큰 별(마스터) / 왕관(그랜드마스터) 하나가 톡 떴다 사라져요 */
+function burst(key,col,gm){
+  const fx=$('fx');if(!fx)return;
+  const [r,c]=key.split(',').map(Number),[x,y]=cellXY(r,c),sz=100/N*.55,t=document.createElement('i');
+  t.className='bs kp'+(gm?'':' st');
+  t.style.cssText=`left:${x-sz/2}%;top:${y-sz/2}%;width:${sz}%;height:${sz}%;color:var(--${col}r)`;
+  if(gm)t.innerHTML=CROWN;
+  fx.appendChild(t);setTimeout(()=>t.remove(),1300);
+}
+function againUpd(){$('again').hidden=MD==='online'&&(QK||!over||!!NOTE||!ON||!ON.host||!ON.act)}
 function render(o={}){
   const useSel=sel&&!o.noSel,hl=new Map(),promo=new Map(),must=new Set(),path=useSel?pathKeys():new Set();
+  const skO={w:fxOf('w'),b:fxOf('b')};
+  document.querySelectorAll('#fx .pt').forEach(e=>e.remove());
   if(useSel)cands.forEach(m=>{
     const end=m.steps[m.steps.length-1].to,key=end.join(),capture=!!m.steps[0].cap;
     hl.set(key,capture);
@@ -1084,7 +1482,9 @@ function render(o={}){
     if(p){
       cnt[p.c]++;
       const pc=document.createElement('div'),isK=p.k&&key!==o.noK;
-      pc.className='pc '+p.c+(isK?' k':'');
+      /* 마스터(6) 이상 스킨: 말 꾸미기, GM(7)은 빛과 점까지 */
+      const sk=skO[p.c];
+      pc.className='pc '+p.c+(isK?' k':'')+(sk>=6?' dc':'')+(sk>=7?' g':'');
       if(DROP){pc.classList.add('drop');pc.style.animationDelay=(((flip?N-1-r:r)+(flip?N-1-c:c))*PGAP)+'ms';pc.style.animationDuration=PFADE+'ms'}
       if(isK)pc.innerHTML=CROWN;
       d.appendChild(pc);
@@ -1129,11 +1529,28 @@ function render(o={}){
     if(had){const rp=document.createElement('span');rp.className='rp '+cc;chip.appendChild(rp);setTimeout(()=>rp.remove(),1000)}
   }
   if(!cc)chip.dataset.c='';
-  $('stxt').textContent=over?(NOTE||(winner?`승리: ${nm(winner)}`:'무승부')):(MD==='online'&&ON&&!ON.act)?'플레이어를 기다리는 중':`${nm(turn)} 차례`+(!isHuman()&&(MD==='cpu'||MD==='aia')?' (AI)':'');
+  const stx=$('stxt');
+  stx.textContent=over?(NOTE||(winner?`승리: ${nm(winner)}`:'무승부')):(MD==='online'&&ON&&!ON.act)?'플레이어를 기다리는 중':`${nm(turn)} 차례`+(!isHuman()&&(MD==='cpu'||MD==='aia')?' (AI)':'');
+  if(MD==='online'&&ON&&ON.act&&!NOTE){
+    const c=over?winner:turn,p=c&&ON.room&&ON.room.pl&&ON.room.pl[c],tt=p&&tierTag(ON.room,p.id);
+    if(tt){const t0=stx.textContent,n=nm(c),i=t0.indexOf(n);if(i>=0){stx.textContent='';stx.appendChild(document.createTextNode(t0.slice(0,i+n.length)+' '));stx.appendChild(tt);stx.appendChild(document.createTextNode(t0.slice(i+n.length)))}}
+  }
   const lv={2:'쉬움',4:'보통',6:'어려움',8:'극악'}[S.level];
   $('count').innerHTML=`흑 ${cnt.b} · 백 ${cnt.w}`+(MD==='cpu'?`<span class="lv">${lv}</span>`:MD==='aia'?`<span class="lv">백 ${LVN[S.lvW]} · 흑 ${LVN[S.lvB]}</span>`:'');
+  /* 체킹 증감: 차례 옆에 작고 반투명하게 */
+  const pzi=$('pzi');pzi.hidden=MD!=='puz';
+  if(MD==='puz'&&PZ){const g=+PZ.gain||0;pzi.textContent=PZ.k+'수 안에 말 수 차이를 +2 이상 벌리세요 · 현재 '+(g>0?'+':'')+g+' · 남은 '+Math.max(0,PZ.k-PZ.used)+'수'}
+  $('rpd').textContent=(over&&MD==='cpu'&&RPD!==null&&!NOTE)?'체킹 '+(RPD>0?'+':'')+RPD:'';
+  /* 승부가 나면 판 중앙에 반투명 띠 */
+  let rs=$('res');
+  if(over){
+    if(!rs){rs=document.createElement('div');rs.id='res';$('board').appendChild(rs)}
+    const t=NOTE||(winner?(MD==='online'?'승: '+nm(winner):nm(winner)+' 승리'):'무승부');
+    if(rs.dataset.t!==t){rs.dataset.t=t;rs.textContent=t;rs.style.animation='none';rs.offsetWidth;rs.style.animation=''}
+    rs.hidden=false;
+  }else if(rs){rs.hidden=true;rs.dataset.t=''}
   $('undo').disabled=busy||anim||(!over&&!isHuman())||!canUndo();
-  $('again').hidden=MD==='online'&&(!over||!!NOTE||!ON||!ON.host||!ON.act);
+  againUpd();
 }
 </script>
 </body>
